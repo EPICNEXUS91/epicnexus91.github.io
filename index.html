@@ -15,18 +15,18 @@
         <span class="brand-title">Joris Labbaye</span>
       </div>
       <nav class="site-nav" aria-label="Navigation principale">
-        <a href="#presentation">Présentation</a>
-        <a href="#cv">CV</a>
-        <a href="#projets">Projets &amp; SAÉ</a>
-        <a href="#competences">Compétences</a>
-        <a href="#conclusion">Projet pro</a>
+        <a href="#accueil">01 Accueil</a>
+        <a href="#presentation">02 Présentation &amp; CV</a>
+        <a href="#competences">03 Compétences</a>
+        <a href="#projets">04 Projets &amp; SAÉ</a>
+        <a href="#conclusion">05 Projet pro</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- PAGE DE GARDE / ACCUEIL -->
-    <section class="hero">
+    <!-- 01 ACCUEIL / PAGE DE GARDE -->
+    <section id="accueil" class="hero">
       <div class="container hero-grid">
         <div class="hero-content">
           <p class="eyebrow">Promo 2026–2027 · Département GEII</p>
@@ -40,25 +40,45 @@
             IUT de Sénart-Fontainebleau (Campus de Lieusaint)
           </p>
           <div class="hero-actions">
-            <a href="#cv" class="btn btn-primary">Consulter le CV</a>
-            <a href="#projets" class="btn btn-secondary">Découvrir mes projets</a>
+            <a href="#projets" class="btn btn-primary">Voir mes projets</a>
+            <a href="#cv" class="btn btn-secondary">Consulter mon CV</a>
           </div>
         </div>
         <div class="hero-badge">
-          <div class="logo-placeholder">
+          <div class="logo-card">
             <img src="assets/logo-iut.png" alt="Logo IUT de Sénart-Fontainebleau" class="hero-logo">
           </div>
         </div>
+      </div>
 
+      <!-- Frise d'étapes du parcours -->
+      <div class="container">
+        <div class="stepper" aria-label="Étapes du parcours">
+          <div class="step done">
+            <span class="step-num">Étape 01</span>
+            <strong>Bac Général (2026)</strong>
+            <small>Maths &amp; Sciences de l'Ingénieur</small>
+          </div>
+          <div class="step active">
+            <span class="step-num">Étape 02 · En cours</span>
+            <strong>BUT GEII — Semestre 1</strong>
+            <small>IUT de Sénart-Fontainebleau</small>
+          </div>
+          <div class="step">
+            <span class="step-num">Étape 03 · Objectif</span>
+            <strong>BUT GEII 2e année</strong>
+            <small>Recherche d'alternance</small>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- PARTIE 1A : PRÉSENTATION -->
+    <!-- 02 PRÉSENTATION & CV -->
     <section id="presentation" class="section">
       <div class="container">
         <div class="section-header">
-          <p class="section-index">01</p>
-          <h2>Présentation</h2>
+          <p class="section-index">02</p>
+          <h2>Présentation &amp; Curriculum Vitae</h2>
         </div>
 
         <div class="two-col">
@@ -70,21 +90,21 @@
             </p>
             <p>
               Ce qui me motive le plus dans le GEII et dans mes projets, c'est le côté concret :
-              passer d'une idée sur le papier à un système qui fonctionne vraiment. J'aime lier
-              l'électronique, la programmation et la mécanique, mais surtout chercher à comprendre
-              quand ça ne marche pas comme prévu pour corriger le problème par les tests et la mesure.
+              passer d'une idée sur le papier à un système qui fonctionne vraiment. J'aime relier
+              l'électronique, la programmation et la mécanique, et surtout comprendre ce qui cloche
+              lorsqu'un montage ne réagit pas comme prévu afin de le corriger par les essais et la mesure.
             </p>
             <p>
               En dehors des cours, je m'investis depuis 5 ans au club de robotique de Longjumeau
               (démonstrations à la Fête de la Science), je pratique l'escalade en compétition et
               j'assiste des groupes sur via ferrata. J'ai également effectué une immersion chez
-              <strong>SiPearl</strong> (Massy) pour découvrir le travail autour des cartes électroniques
-              et de leurs outils de test.
+              <strong>SiPearl</strong> (Massy) pour découvrir le travail sur cartes électroniques
+              et leurs outils de test.
             </p>
           </div>
 
           <aside class="card">
-            <h3>Repères</h3>
+            <h3>Repères rapides</h3>
             <div class="quick-facts">
               <div><span>Formation</span><strong>BUT GEII — S1 (Groupe C1)</strong></div>
               <div><span>Établissement</span><strong>IUT Sénart-Fontainebleau</strong></div>
@@ -93,140 +113,173 @@
             </div>
           </aside>
         </div>
+
+        <!-- CV INTÉGRÉ -->
+        <div id="cv" class="cv-block-section">
+          <div class="cv-header">
+            <h3>Curriculum Vitae (1 page)</h3>
+            <div class="cv-actions">
+              <a href="assets/CV_Joris_Labbaye.pdf" class="btn btn-primary" target="_blank" rel="noopener">Ouvrir le PDF</a>
+              <a href="assets/CV_Joris_Labbaye.pdf" class="btn btn-secondary" download>Télécharger</a>
+            </div>
+          </div>
+
+          <div class="cv-pdf-wrapper">
+            <object data="assets/CV_Joris_Labbaye.pdf#view=FitH" type="application/pdf" class="cv-pdf-frame">
+              <p class="cv-pdf-fallback">
+                L'aperçu PDF intégré n'est pas disponible sur ce navigateur. Tu peux
+                <a href="assets/CV_Joris_Labbaye.pdf" target="_blank" rel="noopener">ouvrir le CV en PDF</a>
+                ou lire la synthèse ci-dessous.
+              </p>
+            </object>
+          </div>
+
+          <div class="cv-sheet">
+            <div class="cv-top">
+              <div>
+                <h4>Joris Labbaye</h4>
+                <p class="cv-role">Étudiant en 1re année de BUT Génie Électrique et Informatique Industrielle (GEII)</p>
+              </div>
+              <div class="cv-contact">
+                <span>Lieusaint (77) · Campus IUT Sénart-Fontainebleau</span>
+                <span>GitHub : <a href="https://github.com/EPICNEXUS91" target="_blank" rel="noopener">github.com/EPICNEXUS91</a></span>
+              </div>
+            </div>
+
+            <div class="cv-columns">
+              <div class="cv-main-col">
+                <div class="cv-block">
+                  <h5>Formation</h5>
+                  <div class="cv-item">
+                    <div class="cv-item-head">
+                      <strong>BUT GEII (1re année — Groupe C1)</strong>
+                      <span>2026 – 2027</span>
+                    </div>
+                    <p>IUT de Sénart-Fontainebleau (Lieusaint) — Électronique, informatique industrielle, automatisme, mesures et essais.</p>
+                  </div>
+                  <div class="cv-item">
+                    <div class="cv-item-head">
+                      <strong>Baccalauréat Général</strong>
+                      <span>2026</span>
+                    </div>
+                    <p>Spécialités Mathématiques et Sciences de l'Ingénieur (SI).</p>
+                  </div>
+                </div>
+
+                <div class="cv-block">
+                  <h5>Expériences &amp; immersions</h5>
+                  <div class="cv-item">
+                    <div class="cv-item-head">
+                      <strong>Aide / encadrement sur via ferrata</strong>
+                      <span>Terrain</span>
+                    </div>
+                    <p>Accompagnement et sécurité des pratiquants en parcours aménagé.</p>
+                  </div>
+                  <div class="cv-item">
+                    <div class="cv-item-head">
+                      <strong>Club de robotique de Longjumeau</strong>
+                      <span>5 ans</span>
+                    </div>
+                    <p>Conception et réalisation de prototypes ; présentations publiques à la Fête de la Science.</p>
+                  </div>
+                  <div class="cv-item">
+                    <div class="cv-item-head">
+                      <strong>Immersion chez SiPearl (Massy)</strong>
+                      <span>Avril 2026</span>
+                    </div>
+                    <p>Découverte du travail sur cartes électroniques et des outils de test matériels.</p>
+                  </div>
+                  <div class="cv-item">
+                    <div class="cv-item-head">
+                      <strong>Stages antérieurs</strong>
+                      <span>Collège &amp; Lycée</span>
+                    </div>
+                    <p>Stage de 3e en cabinet d'architecture ; stage de 2nde en mairie (urbanisme et services techniques).</p>
+                  </div>
+                </div>
+              </div>
+
+              <aside class="cv-side-col">
+                <div class="cv-block">
+                  <h5>Compétences techniques</h5>
+                  <ul class="cv-list">
+                    <li><strong>Langages :</strong> C, HTML / CSS</li>
+                    <li><strong>Cartes &amp; systèmes :</strong> Arduino, ESP32, Raspberry Pi, Linux (Debian/Ubuntu), Docker</li>
+                    <li><strong>Automatisme :</strong> Zelio Soft</li>
+                    <li><strong>CAO &amp; fabrication :</strong> FreeCAD, SolidWorks, impression 3D</li>
+                    <li><strong>Instrumentation :</strong> mesures, tests, diagnostic de dysfonctionnements</li>
+                  </ul>
+                </div>
+
+                <div class="cv-block">
+                  <h5>Projets marquants</h5>
+                  <ul class="cv-list">
+                    <li>Robot omnidirectionnel à roues Mecanum (évolution vers XIAO ESP32-C6)</li>
+                    <li>Bateau RC à propulsion jet d'eau (ESP32, interface web) &amp; coques imprimées en 3D</li>
+                  </ul>
+                </div>
+
+                <div class="cv-block">
+                  <h5>Centres d'intérêt</h5>
+                  <p>Robotique, systèmes embarqués, escalade en compétition, via ferrata, navigation.</p>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- PARTIE 1B : CV INTÉGRÉ DIRECTEMENT DANS LA PAGE -->
-    <section id="cv" class="section section-alt">
+    <!-- 03 COMPÉTENCES -->
+    <section id="competences" class="section section-alt">
       <div class="container">
-        <div class="section-header cv-header">
-          <div>
-            <p class="section-index">01 · BIS</p>
-            <h2>Curriculum Vitae (1 page)</h2>
+        <div class="section-header">
+          <p class="section-index">03</p>
+          <h2>Compétences mobilisées &amp; en cours</h2>
+          <p class="section-lead">
+            Chaque compétence s'appuie sur des réalisations concrètes en projet ou en SAÉ et sur une démarche d'amélioration continue.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>Concevoir</h3>
+            <p>Analyser un besoin, définir un cahier des charges, choisir une architecture matérielle/logicielle et modéliser en 3D (FreeCAD, SolidWorks).</p>
+            <span class="skill-level">En cours d'acquisition</span>
           </div>
-          <div class="cv-actions">
-            <a href="assets/CV_Joris_Labbaye.pdf" class="btn btn-primary" target="_blank" rel="noopener">Ouvrir le PDF</a>
-            <a href="assets/CV_Joris_Labbaye.pdf" class="btn btn-secondary" download>Télécharger</a>
+
+          <div class="skill-card">
+            <h3>Vérifier</h3>
+            <p>Réaliser des mesures et essais, repérer les résultats importants (oscillogrammes, valeurs mesurées) et diagnostiquer les dysfonctionnements.</p>
+            <span class="skill-level">En cours d'acquisition</span>
+          </div>
+
+          <div class="skill-card">
+            <h3>Informatique &amp; Automatisme</h3>
+            <p>Programmer en C ou sur microcontrôleurs (Arduino, ESP32), concevoir des logiques sous Zelio Soft et utiliser Linux / Docker.</p>
+            <span class="skill-level">Bases solides en progression</span>
           </div>
         </div>
 
-        <!-- Aperçu direct du PDF dans la page -->
-        <div class="cv-pdf-wrapper">
-          <object data="assets/CV_Joris_Labbaye.pdf#view=FitH" type="application/pdf" class="cv-pdf-frame">
-            <p class="cv-pdf-fallback">
-              L'aperçu PDF intégré n'est pas disponible sur ce navigateur. Tu peux
-              <a href="assets/CV_Joris_Labbaye.pdf" target="_blank" rel="noopener">ouvrir le CV en PDF</a>
-              ou consulter la version structurée ci-dessous.
-            </p>
-          </object>
-        </div>
-
-        <!-- Version structurée directe dans le HTML (toujours lisible et indexée) -->
-        <div class="cv-sheet">
-          <div class="cv-top">
-            <div>
-              <h3>Joris Labbaye</h3>
-              <p class="cv-role">Étudiant en 1re année de BUT Génie Électrique et Informatique Industrielle (GEII)</p>
-            </div>
-            <div class="cv-contact">
-              <span>Lieusaint (77) · Campus IUT Sénart-Fontainebleau</span>
-              <span>GitHub : <a href="https://github.com/EPICNEXUS91" target="_blank" rel="noopener">github.com/EPICNEXUS91</a></span>
-            </div>
-          </div>
-
-          <div class="cv-columns">
-            <div class="cv-main-col">
-              <div class="cv-block">
-                <h4>Formation</h4>
-                <div class="cv-item">
-                  <div class="cv-item-head">
-                    <strong>BUT GEII (1re année — Groupe C1)</strong>
-                    <span>2026 – 2027</span>
-                  </div>
-                  <p>IUT de Sénart-Fontainebleau (Lieusaint) — Électronique, informatique industrielle, automatisme, mesures et essais.</p>
-                </div>
-                <div class="cv-item">
-                  <div class="cv-item-head">
-                    <strong>Baccalauréat Général</strong>
-                    <span>2026</span>
-                  </div>
-                  <p>Spécialités Mathématiques et Sciences de l'Ingénieur (SI).</p>
-                </div>
-              </div>
-
-              <div class="cv-block">
-                <h4>Expériences &amp; immersions</h4>
-                <div class="cv-item">
-                  <div class="cv-item-head">
-                    <strong>Encadrement / aide sur via ferrata</strong>
-                    <span>Terrain</span>
-                  </div>
-                  <p>Accompagnement et sécurité des pratiquants en parcours aménagé.</p>
-                </div>
-                <div class="cv-item">
-                  <div class="cv-item-head">
-                    <strong>Club de robotique de Longjumeau</strong>
-                    <span>5 ans</span>
-                  </div>
-                  <p>Conception et réalisation de prototypes ; présentations publiques à la Fête de la Science.</p>
-                </div>
-                <div class="cv-item">
-                  <div class="cv-item-head">
-                    <strong>Immersion chez SiPearl (Massy)</strong>
-                    <span>Avril 2026</span>
-                  </div>
-                  <p>Découverte du travail sur cartes électroniques et des outils de test matériels.</p>
-                </div>
-                <div class="cv-item">
-                  <div class="cv-item-head">
-                    <strong>Stages antérieurs</strong>
-                    <span>Collège &amp; Lycée</span>
-                  </div>
-                  <p>Stage de 3e en cabinet d'architecture ; stage de 2nde en mairie (urbanisme et services techniques).</p>
-                </div>
-              </div>
-            </div>
-
-            <aside class="cv-side-col">
-              <div class="cv-block">
-                <h4>Compétences techniques</h4>
-                <ul class="cv-list">
-                  <li><strong>Langages :</strong> C, HTML / CSS</li>
-                  <li><strong>Cartes &amp; systèmes :</strong> Arduino, ESP32, Raspberry Pi, Linux (Debian/Ubuntu), Docker</li>
-                  <li><strong>Automatisme :</strong> Zelio Soft</li>
-                  <li><strong>CAO &amp; fabrication :</strong> FreeCAD, SolidWorks, impression 3D</li>
-                  <li><strong>Instrumentation :</strong> mesures, tests, diagnostic de dysfonctionnements</li>
-                </ul>
-              </div>
-
-              <div class="cv-block">
-                <h4>Projets marquants</h4>
-                <ul class="cv-list">
-                  <li>Robot omnidirectionnel à roues Mecanum (évolution vers XIAO ESP32-C6)</li>
-                  <li>Bateau RC à propulsion jet d'eau (ESP32, interface web) &amp; coques imprimées en 3D</li>
-                </ul>
-              </div>
-
-              <div class="cv-block">
-                <h4>Centres d'intérêt</h4>
-                <p>Robotique, systèmes embarqués, escalade en compétition, via ferrata, navigation.</p>
-              </div>
-            </aside>
-          </div>
+        <div class="reflection-box">
+          <h3>Ce qu'il me reste à renforcer pour atteindre mes objectifs</h3>
+          <ul>
+            <li>Soigner davantage la rigueur documentaire (schémas clairs, oscillogrammes annotés, justification systématique des calculs).</li>
+            <li>Consolider les bases en mathématiques (trigonométrie, nombres complexes) et en électronique.</li>
+            <li>Gagner en méthode sur les tests et l'intégration de systèmes embarqués en vue de la 2e année en alternance.</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- PARTIE 2 : PROJETS & SAÉ -->
+    <!-- 04 PROJETS & SAÉ -->
     <section id="projets" class="section">
       <div class="container">
         <div class="section-header">
-          <p class="section-index">02</p>
+          <p class="section-index">04</p>
           <h2>Projets &amp; SAÉ retenus</h2>
           <p class="section-lead">
-            Chaque fiche présente le cahier des charges (dont les contraintes de temps),
-            les résultats obtenus, les dysfonctionnements corrigés, les preuves techniques
-            et les compétences développées.
+            Cahier des charges (dont contraintes de temps), résultats obtenus, dysfonctionnements corrigés, preuves et compétences associées.
           </p>
         </div>
 
@@ -244,36 +297,35 @@
             <div>
               <h4>Cahier des charges &amp; contraintes</h4>
               <ul>
-                <li>Faire évoluer une base roulante Arduino Uno R3 / L293D vers une architecture Wi-Fi autour d'un <strong>Seeed Studio XIAO ESP32-C6</strong>.</li>
-                <li>Prévoir l'intégration ultérieure d'un retour vidéo avec un module <strong>ESP32-S3-CAM</strong>.</li>
-                <li><strong>Contraintes :</strong> compacité, alimentation embarquée, délais de prototypage entre les cours.</li>
+                <li>Faire évoluer une base roulante Arduino Uno R3 / L293D vers un pilotage Wi-Fi autour d'un <strong>Seeed Studio XIAO ESP32-C6</strong>.</li>
+                <li>Prévoir l'ajout ultérieur d'un retour vidéo avec un module <strong>ESP32-S3-CAM</strong>.</li>
+                <li><strong>Contraintes :</strong> compacité, alimentation embarquée, temps disponible entre les cours.</li>
               </ul>
 
               <h4>État d'avancement &amp; résultats</h4>
               <ul>
-                <li><strong>Base mécanique &amp; évolution matérielle :</strong> châssis à roues Mecanum existant et transition vers le XIAO ESP32-C6.</li>
-                <li><strong>Retour vidéo (ESP32-S3-CAM) :</strong> module non encore intégré au montage ; prévu dans la prochaine phase (fixation, alimentation, flux réseau).</li>
+                <li><strong>Matériel &amp; pilotage :</strong> base à roues Mecanum existante et transition vers le XIAO ESP32-C6.</li>
+                <li><strong>Retour vidéo (ESP32-S3-CAM) :</strong> module non encore intégré à ce stade ; prévu dans la prochaine étape.</li>
               </ul>
             </div>
 
             <div>
               <h4>Dysfonctionnements &amp; solutions</h4>
               <p class="muted">
-                À compléter avec tes essais réels : câblage moteurs, alimentation/chutes de tension,
-                inversions de sens de rotation ou latence Wi-Fi, et comment tu les as résolus.
+                À compléter avec tes essais : câblage, alimentation, sens de rotation ou liaison Wi-Fi, et comment tu as corrigé le problème.
               </p>
 
               <h4>Preuves &amp; ressources</h4>
               <div class="media-placeholder">
-                <span>Schéma / photo du robot / capture d'oscillogramme annotée</span>
+                <span>Photo / schéma / capture d'oscillogramme annotée</span>
                 <small>assets/robot-mecanum.jpg</small>
               </div>
-              <p class="resources"><strong>Ressources :</strong> documentation Espressif / Seeed Studio, tests sur banc.</p>
+              <p class="resources"><strong>Ressources :</strong> documentation Seeed Studio / Espressif, essais sur banc.</p>
             </div>
           </div>
 
           <div class="project-footer">
-            <strong>Compétences mobilisées :</strong> Concevoir, Vérifier, Intégration embarquée, Programmation.
+            <strong>Compétences associées :</strong> Concevoir · Vérifier · Programmation embarquée
           </div>
         </article>
 
@@ -291,23 +343,22 @@
             <div>
               <h4>Cahier des charges &amp; contraintes</h4>
               <ul>
-                <li>Concevoir un bateau radiocommandé piloté en Wi-Fi via un <strong>ESP32</strong> et une interface web.</li>
-                <li>Gérer la propulsion (moteur brushless), la tuyère de direction (servo) et l'inversion de poussée (servo).</li>
-                <li><strong>Contraintes :</strong> étanchéité, encombrement interne, autonomie et temps de mise au point.</li>
+                <li>Concevoir un bateau RC piloté en Wi-Fi via un <strong>ESP32</strong> et une interface web.</li>
+                <li>Piloter la propulsion (brushless), la tuyère de direction (servo) et l'inversion de poussée (servo).</li>
+                <li><strong>Contraintes :</strong> étanchéité, encombrement interne, autonomie et délais de mise au point.</li>
               </ul>
 
               <h4>Résultats &amp; acquis précédents</h4>
               <ul>
-                <li>Expérience validée sur un premier bateau RC (moteurs de récupération, hélices imprimées en 3D et liaison nRF24L01) présenté à la Fête de la Science.</li>
-                <li>Conception d'une coque de catamaran bi-moteur imprimée en 3D (100 × 150 mm) avec tubes d'étambot graissés.</li>
+                <li>Premier bateau RC (moteurs récupérés, hélices imprimées en 3D, liaison nRF24L01) présenté à la Fête de la Science.</li>
+                <li>Coque de catamaran bi-moteur imprimée en 3D (100 × 150 mm) avec tubes d'étambot graissés.</li>
               </ul>
             </div>
 
             <div>
               <h4>Dysfonctionnements &amp; solutions</h4>
               <p class="muted">
-                À compléter avec les problèmes rencontrés sur le modèle jet d'eau (étanchéité, réglage des servos,
-                interface web) et les corrections apportées.
+                À compléter avec les problèmes rencontrés (étanchéité, réglages servos, interface web) et les corrections apportées.
               </p>
 
               <h4>Preuves &amp; ressources</h4>
@@ -320,18 +371,18 @@
           </div>
 
           <div class="project-footer">
-            <strong>Compétences mobilisées :</strong> Concevoir (CAO &amp; électronique), Réaliser (impression 3D &amp; câblage), Vérifier.
+            <strong>Compétences associées :</strong> Concevoir (CAO &amp; électronique) · Réaliser · Vérifier
           </div>
         </article>
 
-        <!-- PROJET 3 : PLACEHOLDER SAÉ / TP -->
+        <!-- PROJET 3 : SAÉ S1 -->
         <article class="project-card">
           <div class="project-head">
             <div>
               <span class="tag">SAÉ / TP · IUT de Sénart-Fontainebleau</span>
               <h3>SAÉ S1 — [Nom de ta SAÉ retenue]</h3>
             </div>
-            <span class="status status-ok">À compléter</span>
+            <span class="status">À compléter</span>
           </div>
 
           <div class="project-grid">
@@ -339,12 +390,12 @@
               <h4>Cahier des charges &amp; contraintes</h4>
               <ul>
                 <li>Objectif du projet ou de la SAÉ.</li>
-                <li>Contraintes techniques et de temps (nombre de séances / date de rendu).</li>
+                <li>Contraintes techniques et de temps (séances, échéance).</li>
               </ul>
 
               <h4>Résultats obtenus</h4>
               <ul>
-                <li>Équations accompagnées de leurs schémas.</li>
+                <li>Équations avec schémas associés.</li>
                 <li>Valeurs mesurées comparées à la théorie.</li>
               </ul>
             </div>
@@ -352,8 +403,7 @@
             <div>
               <h4>Dysfonctionnements &amp; solutions</h4>
               <p class="muted">
-                Décris ici un problème rencontré pendant le TP/la SAÉ (erreur de câblage, valeur inattendue)
-                et ta démarche de dépannage.
+                Décris un problème rencontré pendant le TP ou la SAÉ et comment tu l'as résolu.
               </p>
 
               <h4>Preuves techniques</h4>
@@ -361,79 +411,35 @@
                 <span>Oscillogramme repéré avec résultats importants mis en évidence</span>
                 <small>assets/sae-oscillogramme.png</small>
               </div>
-              <p class="resources"><strong>Ressources :</strong> supports de cours BUT GEII, datasheets composants.</p>
+              <p class="resources"><strong>Ressources :</strong> cours BUT GEII, datasheets composants.</p>
             </div>
           </div>
 
           <div class="project-footer">
-            <strong>Compétences mobilisées :</strong> Concevoir, Vérifier (mesures &amp; analyse).
+            <strong>Compétences associées :</strong> Concevoir · Vérifier (mesures &amp; analyse)
           </div>
         </article>
       </div>
     </section>
 
-    <!-- PARTIE 3 : COMPÉTENCES ACQUISES -->
-    <section id="competences" class="section section-alt">
+    <!-- 05 CONCLUSION / PROJET PRO -->
+    <section id="conclusion" class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <p class="section-index">03</p>
-          <h2>Compétences acquises &amp; en cours</h2>
-          <p class="section-lead">
-            Auto-évaluation des compétences développées au cours de ce premier semestre
-            et de mes projets techniques.
-          </p>
-        </div>
-
-        <div class="skills-grid">
-          <div class="skill-card">
-            <h3>Concevoir</h3>
-            <p>Traduction d'un besoin en cahier des charges, choix d'architecture (microcontrôleurs, capteurs, actionneurs) et modélisation 3D (FreeCAD, SolidWorks).</p>
-            <span class="skill-level">En cours d'acquisition</span>
-          </div>
-
-          <div class="skill-card">
-            <h3>Vérifier</h3>
-            <p>Tests sur carte, mesures au multimètre et à l'oscilloscope, analyse de dysfonctionnements et mise en évidence des résultats importants.</p>
-            <span class="skill-level">En cours d'acquisition</span>
-          </div>
-
-          <div class="skill-card">
-            <h3>Informatique &amp; Automatisme</h3>
-            <p>Programmation en C, Arduino/ESP32, automatisme sous Zelio Soft, notions Linux (Debian/Ubuntu), Docker et HTML/CSS.</p>
-            <span class="skill-level">Bases solides en progression</span>
-          </div>
-        </div>
-
-        <div class="reflection-box">
-          <h3>Points à renforcer pour atteindre mes objectifs</h3>
-          <ul>
-            <li>Approfondir la rigueur documentaire (schémas normalisés, oscillogrammes annotés et justification systématique des calculs).</li>
-            <li>Poursuivre le renforcement en mathématiques (trigonométrie, complexes) et en électronique analogique/numérique.</li>
-            <li>Développer mes compétences en tests matériels et en intégration de systèmes embarqués en vue de la 2e année en alternance.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONCLUSION : PROJET JUNIOR / PRO -->
-    <section id="conclusion" class="section">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-index">04</p>
+          <p class="section-index">05</p>
           <h2>Conclusion &amp; projet professionnel</h2>
         </div>
 
         <div class="conclusion-card">
           <p>
-            À travers mes projets personnels, mon engagement en club de robotique et cette première année
-            de <strong>BUT GEII</strong>, j'ai confirmé mon intérêt pour la conception, l'intégration
-            et la mise au point de systèmes embarqués concrets.
+            À travers mes projets personnels, mes années au club de robotique et ce premier semestre
+            de <strong>BUT GEII</strong>, j'ai confirmé mon envie de concevoir, câbler, programmer et
+            tester des systèmes concrets.
           </p>
           <p>
-            Pour la suite de mon parcours, mon objectif est de poursuivre en <strong>alternance dès la
-            2e année de BUT GEII</strong>, idéalement dans un secteur exigeant comme l'<strong>aéronautique
-            et l'aérospatial</strong>, afin de mettre mes compétences au service de projets industriels réels
-            et de continuer à progresser au contact d'équipes techniques.
+            Mon objectif est de poursuivre en <strong>alternance dès la 2e année de BUT GEII</strong>,
+            idéalement dans l'<strong>aéronautique et l'aérospatial</strong>, afin d'apprendre au contact
+            de professionnels et de m'investir sur des projets techniques exigeants.
           </p>
         </div>
       </div>
