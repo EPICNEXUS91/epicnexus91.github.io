@@ -40,7 +40,7 @@ th{background:var(--head)}
 .section h2{counter-increment:s;font-size:1.7rem;border-bottom:2px solid var(--ink);margin-bottom:20px}
 .section h2::before{content:counter(s) ". "}
 .section-index{display:none}
-.two-col,.cv-columns{display:grid;grid-template-columns:1.6fr 1fr;gap:32px;align-items:start}
+.cv-columns{display:grid;grid-template-columns:1.6fr 1fr;gap:32px;align-items:start}
 .card h3,.cv-header h3{margin-bottom:10px}
 .quick-facts div{display:flex;justify-content:space-between;gap:12px;border:1px solid var(--line);margin-top:-1px;padding:7px 10px}
 .quick-facts span{color:var(--soft)}
