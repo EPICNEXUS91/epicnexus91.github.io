@@ -113,7 +113,7 @@
             </div>
           </div>
 
-          <img class="cv-image" src="assets/cv.png" alt="CV de Joris Labbaye (version texte dans le PDF)">
+          <canvas class="cv-image" role="img" aria-label="CV de Joris Labbaye"></canvas>
         </div>
       </div>
     </section>
@@ -352,6 +352,13 @@ document.querySelectorAll('main>section').forEach(s=>s.hidden=!pages[p].includes
 document.querySelectorAll('.site-nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+p));
 scrollTo(0,0)}
 addEventListener('hashchange',show);show();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+pdfjsLib.getDocument({url:'assets/CV_Joris_Labbaye.pdf',isEvalSupported:false}).promise
+.then(d=>d.getPage(1)).then(p=>{const c=document.querySelector('canvas.cv-image'),v=p.getViewport({scale:2.5});
+c.width=v.width;c.height=v.height;p.render({canvasContext:c.getContext('2d'),viewport:v})});
 </script>
 </body>
 </html>
