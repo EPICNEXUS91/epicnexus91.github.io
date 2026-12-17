@@ -16,11 +16,10 @@
         <span class="brand-title">Joris Labbaye</span>
       </div>
       <nav class="site-nav" aria-label="Navigation principale">
-        <a href="#accueil">Accueil</a>
-        <a href="#presentation">Présentation &amp; CV</a>
-        <a href="#competences">Compétences</a>
-        <a href="#projets">Projets &amp; SAÉ</a>
-        <a href="#conclusion">Projet pro</a>
+        <a href="#accueil">Introduction</a>
+        <a href="#cv">CV</a>
+        <a href="#projets">Projets</a>
+        <a href="#conclusion">Conclusion</a>
       </nav>
     </div>
   </header>
@@ -45,8 +44,7 @@
             <a href="#cv" class="btn btn-secondary">Consulter mon CV</a>
           </div>
         </div>
-        <div class="hero-badge">
-          <table><caption>Caractéristiques principales</caption><tr><th>Paramètre</th><th>Valeur</th></tr><tr><td>Formation</td><td>BUT GEII, semestre 1 (groupe C1)</td></tr><tr><td>Entrée</td><td>Bac général 2026, Maths et SI</td></tr><tr><td>Robotique</td><td>5 ans au club de Longjumeau</td></tr><tr><td>Immersion</td><td>SiPearl (Massy), cartes électroniques</td></tr><tr><td>Sport</td><td>Escalade en compétition</td></tr></table><img src="assets/logo-iut.png" alt="Logo IUT de Sénart-Fontainebleau" class="hero-logo">
+        <div class="hero-badge"><img src="assets/logo-iut.png" alt="Logo IUT de Sénart-Fontainebleau" class="hero-logo">
         </div>
       </div>
 
@@ -76,7 +74,7 @@
       <div class="container">
         <div class="section-header">
           <p class="section-index">02</p>
-          <h2>Présentation &amp; Curriculum Vitae</h2>
+          <h2>Présentation</h2>
         </div>
 
         <div class="two-col">
@@ -101,7 +99,11 @@
             </p>
           </div>
         </div>
+      </div>
+    </section>
 
+    <section id="cv-page" class="section">
+      <div class="container">
         <div id="cv" class="cv-block-section">
           <div class="cv-header">
             <h3>Curriculum Vitae (1 page)</h3>
@@ -443,5 +445,14 @@
     </div>
   </footer>
 
+<script>
+const pages={accueil:['accueil','presentation'],cv:['cv-page'],projets:['projets','competences'],conclusion:['conclusion']};
+function show(){const id=location.hash.slice(1)||'accueil';
+const p=Object.keys(pages).find(k=>k===id||pages[k].includes(id))||'accueil';
+document.querySelectorAll('main>section').forEach(s=>s.hidden=!pages[p].includes(s.id));
+document.querySelectorAll('.site-nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+p));
+scrollTo(0,0)}
+addEventListener('hashchange',show);show();
+</script>
 </body>
 </html>
