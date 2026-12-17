@@ -1,5 +1,6 @@
 
-/* Thème datasheet */
+/* THÈME DATASHEET */
+
 :root {
   color-scheme: light dark;
   --bg: #fff;
@@ -314,9 +315,19 @@ th {
 .media-placeholder {
   border: 1px dashed var(--line);
   color: var(--soft);
-  padding: 32px 14px;
+  padding: 18px;
   text-align: center;
   margin: 12px 0;
+}
+
+/* IMAGE DE L'OSCILLOGRAMME */
+.project-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 450px;
+  object-fit: contain;
+  margin: 0 auto;
 }
 
 .cv-block-section {
