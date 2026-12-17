@@ -1,806 +1,322 @@
 
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Portfolio S1 — Joris Labbaye | BUT GEII</title>
 
-    <!-- Polices -->
-    <link rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700&family=IBM+Plex+Sans:wght@400;600&display=swap">
+    <meta name="description" content="Portfolio de première année de BUT GEII : présentation, compétences, CV et projets techniques.">
 
-    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- HEADER -->
-    <header class="site-header">
-        <div class="container header-inner">
+    <!-- EN-TÊTE ET MENU -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#accueil" class="logo">Portfolio<span>.</span></a>
 
-            <div class="brand">
-                <span class="brand-kicker">
-                    IUT de Sénart-Fontainebleau — Lieusaint
-                </span>
-
-                <span class="brand-title">
-                    Joris Labbaye
-                </span>
-            </div>
-
-            <nav class="site-nav" aria-label="Navigation principale">
-                <a href="#accueil">Introduction</a>
+            <nav class="navigation">
+                <a href="#accueil">Accueil</a>
+                <a href="#presentation">Présentation</a>
                 <a href="#cv">CV</a>
+                <a href="#competences">Compétences</a>
                 <a href="#projets">Projets</a>
                 <a href="#conclusion">Conclusion</a>
             </nav>
-
         </div>
     </header>
 
 
     <main>
 
-        <!-- 01 ACCUEIL -->
-        <section id="accueil" class="hero">
+        <!-- ACCUEIL -->
+        <section id="accueil" class="hero section">
+            <div class="hero-content">
+                <p class="eyebrow">PORTFOLIO UNIVERSITAIRE — 2026/2027</p>
 
-            <div class="container hero-grid">
+                <h1>Bonjour, je suis <span>Joris Labbaye</span></h1>
 
-                <div class="hero-content">
+                <h2>Étudiant en BUT Génie Électrique et Informatique Industrielle</h2>
 
-                    <p class="eyebrow">
-                        Promo 2026–2027 · Département GEII
-                    </p>
+                <p class="hero-description">
+                    Bienvenue sur mon portfolio. Vous pourrez découvrir mon parcours,
+                    mes compétences ainsi que les différents projets que j'ai réalisés
+                    durant ma formation.
+                </p>
 
-                    <h1>Portfolio S1</h1>
-
-                    <p class="hero-subtitle">
-                        Bachelor Universitaire de Technologie<br>
-                        <strong>
-                            Génie Électrique et Informatique Industrielle
-                        </strong>
-                    </p>
-
-                    <p class="hero-meta">
-                        Réalisé par <strong>Joris Labbaye</strong> — Groupe C1<br>
-                        IUT de Sénart-Fontainebleau (Campus de Lieusaint)
-                    </p>
-
-                    <div class="hero-actions">
-                        <a href="#projets" class="btn btn-primary">
-                            Voir mes projets
-                        </a>
-
-                        <a href="#cv" class="btn btn-secondary">
-                            Consulter mon CV
-                        </a>
-                    </div>
-
+                <div class="hero-buttons">
+                    <a href="#projets" class="button button-primary">Découvrir mes projets</a>
+                    <a href="#cv" class="button button-secondary">Consulter mon CV</a>
                 </div>
-
-                <div class="hero-badge">
-                    <img src="assets/logo-iut.png"
-                         alt="Logo IUT de Sénart-Fontainebleau"
-                         class="hero-logo">
-                </div>
-
             </div>
-
-
-            <!-- PARCOURS -->
-            <div class="container">
-
-                <div class="stepper" aria-label="Étapes du parcours">
-
-                    <div class="step done">
-                        <span class="step-num">Étape 01</span>
-                        <strong>Bac Général (2026)</strong>
-                        <small>Maths & Sciences de l'Ingénieur</small>
-                    </div>
-
-                    <div class="step active">
-                        <span class="step-num">Étape 02 · En cours</span>
-                        <strong>BUT GEII — Semestre 1</strong>
-                        <small>IUT de Sénart-Fontainebleau</small>
-                    </div>
-
-                    <div class="step">
-                        <span class="step-num">Étape 03 · Objectif</span>
-                        <strong>BUT GEII 2e année</strong>
-                        <small>Recherche d'alternance</small>
-                    </div>
-
-                </div>
-
-            </div>
-
         </section>
 
 
-        <!-- 02 PRÉSENTATION -->
+        <!-- PRÉSENTATION -->
         <section id="presentation" class="section">
+            <div class="section-container">
+                <p class="eyebrow">QUI SUIS-JE ?</p>
+                <h2 class="section-title">Présentation</h2>
 
-            <div class="container">
-
-                <div class="section-header">
-                    <p class="section-index">02</p>
-                    <h2>Présentation</h2>
-                </div>
-
-                <div class="two-col">
-
-                    <div class="text-block">
+                <div class="presentation-content">
+                    <div>
+                        <h3>Mon parcours</h3>
 
                         <p>
-                            Étudiant en première année de <strong>BUT GEII</strong>
-                            à l'IUT de Sénart-Fontainebleau, je suis titulaire
-                            d'un baccalauréat général (2026) avec les spécialités
-                            Mathématiques et Sciences de l'Ingénieur.
+                            Je suis actuellement étudiant en première année de BUT
+                            Génie Électrique et Informatique Industrielle (GEII).
                         </p>
 
                         <p>
-                            Ce qui me motive le plus dans le GEII et dans mes
-                            projets, c'est le côté concret : passer d'une idée
-                            sur le papier à un système qui fonctionne vraiment.
-                            J'aime relier l'électronique, la programmation et
-                            la mécanique, et surtout comprendre ce qui cloche
-                            lorsqu'un montage ne réagit pas comme prévu afin
-                            de le corriger par les essais et la mesure.
+                            Cette formation me permet de développer des compétences
+                            dans plusieurs domaines : l'électronique, l'électricité,
+                            l'informatique industrielle, l'automatisme et la programmation.
                         </p>
 
                         <p>
-                            En dehors des cours, je m'investis depuis 5 ans
-                            au club de robotique de Longjumeau (démonstrations
-                            à la Fête de la Science), je pratique l'escalade
-                            en compétition et j'assiste des groupes sur via
-                            ferrata. J'ai également effectué une immersion
-                            chez <strong>SiPearl</strong> (Massy) pour découvrir
-                            le travail sur cartes électroniques et leurs outils
-                            de test.
+                            J'apprécie particulièrement les activités pratiques et
+                            la réalisation de projets techniques qui permettent
+                            d'appliquer les connaissances acquises en cours.
                         </p>
-
                     </div>
 
+                    <div class="info-card">
+                        <h3>Ma formation</h3>
+                        <p><strong>Diplôme :</strong> BUT GEII</p>
+                        <p><strong>Année :</strong> Première année</p>
+                        <p><strong>Année universitaire :</strong> 2026-2027</p>
+                        <p><strong>Établissement :</strong> IUT</p>
+                    </div>
                 </div>
-
             </div>
-
         </section>
 
 
-        <!-- 03 CV -->
-        <section id="cv-page" class="section">
+        <!-- CV -->
+        <section id="cv" class="section section-alternate">
+            <div class="section-container">
+                <p class="eyebrow">MON PARCOURS</p>
+                <h2 class="section-title">Mon CV</h2>
 
-            <div class="container">
+                <p class="section-description">
+                    Retrouvez ci-dessous mon curriculum vitæ.
+                </p>
 
-                <div id="cv" class="cv-block-section">
+                <div class="cv-container">
+                    <canvas id="cv-canvas" class="cv-image"></canvas>
 
-                    <div class="cv-header">
-
-                        <h3>Curriculum Vitae (1 page)</h3>
-
-                        <div class="cv-actions">
-
-                            <a href="assets/CV_Joris_Labbaye.pdf"
-                               class="btn btn-primary"
-                               target="_blank"
-                               rel="noopener">
-                                Ouvrir le PDF
-                            </a>
-
-                            <a href="assets/CV_Joris_Labbaye.pdf"
-                               class="btn btn-secondary"
-                               download>
-                                Télécharger
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                    <!-- Aperçu du CV -->
-                    <canvas class="cv-image"
-                            role="img"
-                            aria-label="CV de Joris Labbaye">
-                    </canvas>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- 04 COMPÉTENCES -->
-        <section id="competences" class="section section-alt">
-
-            <div class="container">
-
-                <div class="section-header">
-
-                    <p class="section-index">03</p>
-
-                    <h2>Compétences mobilisées & en cours</h2>
-
-                    <p class="section-lead">
-                        Chaque compétence s'appuie sur des réalisations
-                        concrètes en projet ou en SAÉ et sur une démarche
-                        d'amélioration continue.
+                    <p id="cv-error" class="error-message" hidden>
+                        Impossible d'afficher le CV.
+                        Vérifiez que le fichier
+                        <strong>assets/CV_Joris_Labbaye.pdf</strong>
+                        est bien présent dans votre dépôt GitHub.
                     </p>
-
                 </div>
 
+                <a
+                    href="assets/CV_Joris_Labbaye.pdf"
+                    class="button button-primary"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    Télécharger mon CV
+                </a>
+            </div>
+        </section>
+
+
+        <!-- COMPÉTENCES -->
+        <section id="competences" class="section">
+            <div class="section-container">
+                <p class="eyebrow">MES CONNAISSANCES</p>
+                <h2 class="section-title">Mes compétences</h2>
+
+                <p class="section-description">
+                    Les domaines techniques que je découvre et approfondis
+                    durant ma formation.
+                </p>
 
                 <div class="skills-grid">
 
-                    <div class="skill-card">
+                    <article class="skill-card">
+                        <div class="skill-icon">⚡</div>
+                        <h3>Électricité et électronique</h3>
+                        <p>
+                            Étude des circuits électriques, composants électroniques,
+                            mesures et analyse de systèmes.
+                        </p>
+                    </article>
 
-                        <div>
-                            <h3>Concevoir</h3>
+                    <article class="skill-card">
+                        <div class="skill-icon">💻</div>
+                        <h3>Informatique</h3>
+                        <p>
+                            Programmation, algorithmique et découverte
+                            des environnements de développement.
+                        </p>
+                    </article>
 
-                            <p>
-                                Analyser un besoin, définir un cahier des charges,
-                                choisir une architecture matérielle/logicielle
-                                et modéliser en 3D (FreeCAD, SolidWorks).
-                            </p>
-                        </div>
+                    <article class="skill-card">
+                        <div class="skill-icon">⚙️</div>
+                        <h3>Automatisme</h3>
+                        <p>
+                            Logique combinatoire, systèmes automatisés
+                            et programmation de commandes.
+                        </p>
+                    </article>
 
-                        <span class="skill-level">
-                            En cours d'acquisition
-                        </span>
-
-                    </div>
-
-
-                    <div class="skill-card">
-
-                        <div>
-                            <h3>Vérifier</h3>
-
-                            <p>
-                                Réaliser des mesures et essais, repérer les
-                                résultats importants (oscillogrammes, valeurs
-                                mesurées) et diagnostiquer les dysfonctionnements.
-                            </p>
-                        </div>
-
-                        <span class="skill-level">
-                            En cours d'acquisition
-                        </span>
-
-                    </div>
-
-
-                    <div class="skill-card">
-
-                        <div>
-                            <h3>Informatique & Automatisme</h3>
-
-                            <p>
-                                Programmer en C ou sur microcontrôleurs
-                                (Arduino, ESP32), concevoir des logiques
-                                sous Zelio Soft et utiliser Linux / Docker.
-                            </p>
-                        </div>
-
-                        <span class="skill-level">
-                            Bases solides en progression
-                        </span>
-
-                    </div>
+                    <article class="skill-card">
+                        <div class="skill-icon">🔧</div>
+                        <h3>Réalisation de projets</h3>
+                        <p>
+                            Conception, assemblage, essais et amélioration
+                            de prototypes techniques.
+                        </p>
+                    </article>
 
                 </div>
-
-
-                <div class="reflection-box">
-
-                    <h3>
-                        Ce qu'il me reste à renforcer pour atteindre mes objectifs
-                    </h3>
-
-                    <ul>
-                        <li>
-                            Soigner davantage la rigueur documentaire
-                            (schémas clairs, oscillogrammes annotés,
-                            justification systématique des calculs).
-                        </li>
-
-                        <li>
-                            Consolider les bases en mathématiques
-                            (trigonométrie, nombres complexes) et en électronique.
-                        </li>
-
-                        <li>
-                            Gagner en méthode sur les tests et l'intégration
-                            de systèmes embarqués en vue de la 2e année
-                            en alternance.
-                        </li>
-                    </ul>
-
-                </div>
-
             </div>
-
         </section>
 
 
-        <!-- 05 PROJETS -->
-        <section id="projets" class="section">
+        <!-- PROJETS -->
+        <section id="projets" class="section section-alternate">
+            <div class="section-container">
+                <p class="eyebrow">MES RÉALISATIONS</p>
+                <h2 class="section-title">Mes projets</h2>
 
-            <div class="container">
+                <p class="section-description">
+                    Quelques projets techniques réalisés ou développés
+                    en parallèle de ma formation.
+                </p>
 
-                <div class="section-header">
+                <div class="projects-grid">
 
-                    <p class="section-index">04</p>
+                    <article class="project-card">
+                        <div class="project-image project-image-one">
+                            <span>ROBOTIQUE</span>
+                        </div>
 
-                    <h2>Projets & SAÉ retenus</h2>
+                        <div class="project-content">
+                            <h3>Robot à roues Mecanum</h3>
 
-                    <p class="section-lead">
-                        Cahier des charges (dont contraintes de temps),
-                        résultats obtenus, dysfonctionnements corrigés,
-                        preuves et compétences associées.
-                    </p>
+                            <p>
+                                Projet de robot mobile utilisant des roues Mecanum
+                                permettant de se déplacer dans plusieurs directions.
+                                Le projet fait appel à la programmation,
+                                à l'électronique et à la commande des moteurs.
+                            </p>
+
+                            <div class="tags">
+                                <span>Arduino</span>
+                                <span>Électronique</span>
+                                <span>Robotique</span>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <article class="project-card">
+                        <div class="project-image project-image-two">
+                            <span>MODÉLISME</span>
+                        </div>
+
+                        <div class="project-content">
+                            <h3>Bateau RC à propulsion électrique</h3>
+
+                            <p>
+                                Conception et réalisation d'un bateau radiocommandé.
+                                Le projet comprend la commande des moteurs,
+                                la gestion de la direction et le développement
+                                d'une interface de pilotage.
+                            </p>
+
+                            <div class="tags">
+                                <span>ESP32</span>
+                                <span>Impression 3D</span>
+                                <span>Wi-Fi</span>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <article class="project-card">
+                        <div class="project-image project-image-three">
+                            <span>SAÉ</span>
+                        </div>
+
+                        <div class="project-content">
+                            <h3>Situation d'apprentissage et d'évaluation</h3>
+
+                            <p>
+                                Cette partie sera complétée avec la présentation
+                                d'une SAÉ réalisée durant le BUT GEII :
+                                objectifs, démarche de réalisation et résultats obtenus.
+                            </p>
+
+                            <div class="tags">
+                                <span>BUT GEII</span>
+                                <span>Projet</span>
+                            </div>
+                        </div>
+                    </article>
 
                 </div>
-
-
-                <!-- ROBOT MECANUM -->
-                <article class="project-card">
-
-                    <div class="project-head">
-
-                        <div>
-                            <span class="tag">
-                                Projet personnel · Robotique
-                            </span>
-
-                            <h3>
-                                Robot omnidirectionnel à roues Mecanum
-                            </h3>
-                        </div>
-
-                        <span class="status status-wip">
-                            Évolution en cours
-                        </span>
-
-                    </div>
-
-
-                    <div class="project-grid">
-
-                        <div>
-
-                            <h4>Cahier des charges & contraintes</h4>
-
-                            <ul>
-                                <li>
-                                    Faire évoluer une base roulante Arduino
-                                    Uno R3 / L293D vers un pilotage Wi-Fi autour
-                                    d'un <strong>Seeed Studio XIAO ESP32-C6</strong>.
-                                </li>
-
-                                <li>
-                                    Prévoir l'ajout ultérieur d'un retour vidéo
-                                    avec un module <strong>ESP32-S3-CAM</strong>.
-                                </li>
-
-                                <li>
-                                    <strong>Contraintes :</strong> compacité,
-                                    alimentation embarquée, temps disponible
-                                    entre les cours.
-                                </li>
-                            </ul>
-
-
-                            <h4>État d'avancement & résultats</h4>
-
-                            <ul>
-                                <li>
-                                    <strong>Matériel & pilotage :</strong>
-                                    base à roues Mecanum existante et transition
-                                    vers le XIAO ESP32-C6.
-                                </li>
-
-                                <li>
-                                    <strong>Retour vidéo (ESP32-S3-CAM) :</strong>
-                                    module non encore intégré à ce stade ;
-                                    prévu dans la prochaine étape.
-                                </li>
-                            </ul>
-
-                        </div>
-
-
-                        <div>
-
-                            <h4>Dysfonctionnements & solutions</h4>
-
-                            <p class="muted">
-                                À compléter avec tes essais : câblage,
-                                alimentation, sens de rotation ou liaison Wi-Fi,
-                                et comment tu as corrigé le problème.
-                            </p>
-
-
-                            <h4>Preuves & ressources</h4>
-
-                            <div class="media-placeholder">
-
-                                <span>
-                                    Photo / schéma / capture d'oscillogramme annotée
-                                </span>
-
-                                <small>assets/robot-mecanum.jpg</small>
-
-                            </div>
-
-                            <p class="resources">
-                                <strong>Ressources :</strong>
-                                documentation Seeed Studio / Espressif,
-                                essais sur banc.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="project-footer">
-                        <strong>Compétences associées :</strong>
-                        Concevoir · Vérifier · Programmation embarquée
-                    </div>
-
-                </article>
-
-
-                <!-- BATEAU RC -->
-                <article class="project-card">
-
-                    <div class="project-head">
-
-                        <div>
-                            <span class="tag">
-                                Projet personnel · Modélisme & ESP32
-                            </span>
-
-                            <h3>Bateau RC à propulsion jet d'eau</h3>
-                        </div>
-
-                        <span class="status status-wip">
-                            En cours de mise au point
-                        </span>
-
-                    </div>
-
-
-                    <div class="project-grid">
-
-                        <div>
-
-                            <h4>Cahier des charges & contraintes</h4>
-
-                            <ul>
-                                <li>
-                                    Concevoir un bateau RC piloté en Wi-Fi
-                                    via un <strong>ESP32</strong> et une interface web.
-                                </li>
-
-                                <li>
-                                    Piloter la propulsion (brushless), la tuyère
-                                    de direction (servo) et l'inversion de poussée
-                                    (servo).
-                                </li>
-
-                                <li>
-                                    <strong>Contraintes :</strong> étanchéité,
-                                    encombrement interne, autonomie et délais
-                                    de mise au point.
-                                </li>
-                            </ul>
-
-
-                            <h4>Résultats & acquis précédents</h4>
-
-                            <ul>
-                                <li>
-                                    Premier bateau RC (moteurs récupérés,
-                                    hélices imprimées en 3D, liaison nRF24L01)
-                                    présenté à la Fête de la Science.
-                                </li>
-
-                                <li>
-                                    Coque de catamaran bi-moteur imprimée
-                                    en 3D (100 × 150 mm) avec tubes d'étambot graissés.
-                                </li>
-                            </ul>
-
-                        </div>
-
-
-                        <div>
-
-                            <h4>Dysfonctionnements & solutions</h4>
-
-                            <p class="muted">
-                                À compléter avec les problèmes rencontrés
-                                (étanchéité, réglages servos, interface web)
-                                et les corrections apportées.
-                            </p>
-
-
-                            <h4>Preuves & ressources</h4>
-
-                            <div class="media-placeholder">
-
-                                <span>
-                                    CAO FreeCAD / photo coque / interface web ESP32
-                                </span>
-
-                                <small>assets/bateau-jet.jpg</small>
-
-                            </div>
-
-                            <p class="resources">
-                                <strong>Ressources :</strong>
-                                FreeCAD, Bambu Studio, documentation ESP32.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="project-footer">
-                        <strong>Compétences associées :</strong>
-                        Concevoir (CAO & électronique) · Réaliser · Vérifier
-                    </div>
-
-                </article>
-
-
-                <!-- SAE -->
-                <article class="project-card">
-
-                    <div class="project-head">
-
-                        <div>
-                            <span class="tag">
-                                SAÉ / TP · IUT de Sénart-Fontainebleau
-                            </span>
-
-                            <h3>SAÉ S1 — [Nom de ta SAÉ retenue]</h3>
-                        </div>
-
-                        <span class="status">
-                            À compléter
-                        </span>
-
-                    </div>
-
-
-                    <div class="project-grid">
-
-                        <div>
-
-                            <h4>Cahier des charges & contraintes</h4>
-
-                            <ul>
-                                <li>Objectif du projet ou de la SAÉ.</li>
-                                <li>Contraintes techniques et de temps (séances, échéance).</li>
-                            </ul>
-
-
-                            <h4>Résultats obtenus</h4>
-
-                            <ul>
-                                <li>Équations avec schémas associés.</li>
-                                <li>Valeurs mesurées comparées à la théorie.</li>
-                            </ul>
-
-                        </div>
-
-
-                        <div>
-
-                            <h4>Dysfonctionnements & solutions</h4>
-
-                            <p class="muted">
-                                Décris un problème rencontré pendant le TP
-                                ou la SAÉ et comment tu l'as résolu.
-                            </p>
-
-
-                            <h4>Preuves techniques</h4>
-
-                            <div class="media-placeholder">
-
-                                <span>
-                                    Oscillogramme repéré avec résultats importants mis en évidence
-                                </span>
-
-                                <small>assets/sae-oscillogramme.png</small>
-
-                            </div>
-
-                            <p class="resources">
-                                <strong>Ressources :</strong>
-                                cours BUT GEII, datasheets composants.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="project-footer">
-                        <strong>Compétences associées :</strong>
-                        Concevoir · Vérifier (mesures & analyse)
-                    </div>
-
-                </article>
-
             </div>
-
         </section>
 
 
-        <!-- 06 CONCLUSION -->
-        <section id="conclusion" class="section section-alt">
+        <!-- CONCLUSION -->
+        <section id="conclusion" class="section">
+            <div class="section-container conclusion-container">
+                <p class="eyebrow">POUR TERMINER</p>
+                <h2 class="section-title">Conclusion</h2>
 
-            <div class="container">
+                <p>
+                    Cette première année de BUT GEII me permet de découvrir
+                    de nombreux domaines techniques et de développer
+                    progressivement mes compétences.
+                </p>
 
-                <div class="section-header">
-                    <p class="section-index">05</p>
-                    <h2>Conclusion & projet professionnel</h2>
-                </div>
+                <p>
+                    Les différents travaux pratiques et projets réalisés
+                    me permettent de mettre en application les notions étudiées
+                    et de mieux comprendre le fonctionnement des systèmes
+                    électroniques et informatiques.
+                </p>
 
+                <p>
+                    Ce portfolio a pour objectif de présenter mon évolution,
+                    mes réalisations et les compétences acquises au cours
+                    de ma formation.
+                </p>
 
-                <div class="conclusion-card">
-
-                    <p>
-                        À travers mes projets personnels, mes années au club
-                        de robotique et ce premier semestre de
-                        <strong>BUT GEII</strong>, j'ai confirmé mon envie
-                        de concevoir, câbler, programmer et tester
-                        des systèmes concrets.
-                    </p>
-
-                    <p>
-                        Mon objectif est de poursuivre en
-                        <strong>alternance dès la 2e année de BUT GEII</strong>,
-                        idéalement dans l'<strong>aéronautique et l'aérospatial</strong>,
-                        afin d'apprendre au contact de professionnels et
-                        de m'investir sur des projets techniques exigeants.
-                    </p>
-
-                </div>
-
+                <a href="#accueil" class="button button-primary">
+                    Retour en haut de page
+                </a>
             </div>
-
         </section>
 
     </main>
 
 
-    <!-- FOOTER -->
-    <footer class="site-footer">
-
-        <div class="container footer-inner">
-
-            <p>
-                Joris Labbaye — Portfolio S1 · BUT GEII ·
-                IUT de Sénart-Fontainebleau (Promo 2026–2027)
-            </p>
-
-            <p>
-                <a href="https://github.com/EPICNEXUS91"
-                   target="_blank"
-                   rel="noopener">
-                    GitHub
-                </a>
-            </p>
-
-        </div>
-
+    <!-- PIED DE PAGE -->
+    <footer class="footer">
+        <p>© 2026 Joris Labbaye — Portfolio BUT GEII</p>
+        <a href="https://github.com/epicnexus91" target="_blank" rel="noopener">
+            Mon GitHub
+        </a>
     </footer>
 
 
     <!-- PDF.JS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
-
-    <script>
-
-        /* NAVIGATION */
-
-        const pages = {
-            accueil: ['accueil', 'presentation'],
-            cv: ['cv-page'],
-            projets: ['projets', 'competences'],
-            conclusion: ['conclusion']
-        };
-
-
-        function show() {
-
-            const id = location.hash.slice(1) || 'accueil';
-
-            const p = Object.keys(pages).find(
-                k => k === id || pages[k].includes(id)
-            ) || 'accueil';
-
-
-            document.querySelectorAll('main>section').forEach(s => {
-                s.hidden = !pages[p].includes(s.id);
-            });
-
-
-            document.querySelectorAll('.site-nav a').forEach(a => {
-                a.toggleAttribute(
-                    'aria-current',
-                    a.hash === '#' + p
-                );
-            });
-
-
-            scrollTo(0, 0);
-
-        }
-
-
-        addEventListener('hashchange', show);
-        show();
-
-
-        /* AFFICHAGE DU CV PDF */
-
-        pdfjsLib.GlobalWorkerOptions.workerSrc =
-            'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-
-
-        pdfjsLib.getDocument({
-            url: 'assets/CV_Joris_Labbaye.pdf',
-            isEvalSupported: false
-        }).promise
-
-        .then(pdf => pdf.getPage(1))
-
-        .then(page => {
-
-            const canvas = document.querySelector('.cv-image');
-            const context = canvas.getContext('2d');
-
-            // Qualité du rendu PDF
-            const scale = 1.5;
-
-            const viewport = page.getViewport({
-                scale: scale
-            });
-
-
-            canvas.width = viewport.width;
-            canvas.height = viewport.height;
-
-
-            page.render({
-                canvasContext: context,
-                viewport: viewport
-            });
-
-        })
-
-        .catch(error => {
-            console.error(
-                'Erreur lors du chargement du CV :',
-                error
-            );
-        });
-
-    </script>
+    <script src="script.js"></script>
 
 </body>
 </html>
