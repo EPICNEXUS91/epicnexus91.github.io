@@ -123,59 +123,12 @@
       </div>
     </section>
 
-    <!-- 04 COMPÉTENCES -->
-    <section id="competences" class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-index">03</p>
-          <h2>Compétences mobilisées &amp; en cours</h2>
-          <p class="section-lead">
-            Chaque compétence s'appuie sur des réalisations concrètes en projet ou en SAÉ et sur une démarche d'amélioration continue.
-          </p>
-        </div>
 
-        <div class="skills-grid">
-          <div class="skill-card">
-            <div>
-              <h3>Concevoir</h3>
-              <p>Analyser un besoin, définir un cahier des charges, choisir une architecture matérielle/logicielle et modéliser en 3D (FreeCAD, SolidWorks).</p>
-            </div>
-            <span class="skill-level">En cours d'acquisition</span>
-          </div>
-
-          <div class="skill-card">
-            <div>
-              <h3>Vérifier</h3>
-              <p>Réaliser des mesures et essais, repérer les résultats importants (oscillogrammes, valeurs mesurées) et diagnostiquer les dysfonctionnements.</p>
-            </div>
-            <span class="skill-level">En cours d'acquisition</span>
-          </div>
-
-          <div class="skill-card">
-            <div>
-              <h3>Informatique &amp; Automatisme</h3>
-              <p>Programmer en C ou sur microcontrôleurs (Arduino, ESP32), concevoir des logiques sous Zelio Soft et utiliser Linux / Docker.</p>
-            </div>
-            <span class="skill-level">Bases solides en progression</span>
-          </div>
-        </div>
-
-        <div class="reflection-box">
-          <h3>Ce qu'il me reste à renforcer pour atteindre mes objectifs</h3>
-          <ul>
-            <li>Soigner davantage la rigueur documentaire (schémas clairs, oscillogrammes annotés, justification systématique des calculs).</li>
-            <li>Consolider les bases en mathématiques (trigonométrie, nombres complexes) et en électronique.</li>
-            <li>Gagner en méthode sur les tests et l'intégration de systèmes embarqués en vue de la 2e année en alternance.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05 PROJETS -->
+    <!-- 04 PROJETS -->
     <section id="projets" class="section">
       <div class="container">
         <div class="section-header">
-          <p class="section-index">04</p>
+          <p class="section-index">03</p>
           <h2>Projets &amp; SAÉ retenus</h2>
           <p class="section-lead">
             Cahier des charges (dont contraintes de temps), résultats obtenus, dysfonctionnements corrigés, preuves et compétences associées.
@@ -329,11 +282,11 @@
       </div>
     </section>
 
-    <!-- 06 CONCLUSION -->
+    <!-- 05 CONCLUSION -->
     <section id="conclusion" class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <p class="section-index">05</p>
+          <p class="section-index">04</p>
           <h2>Conclusion &amp; projet professionnel</h2>
         </div>
 
@@ -384,7 +337,6 @@
       'accueil',
       'presentation',
       'cv-page',
-      'competences',
       'projets',
       'conclusion'
     ];
@@ -396,10 +348,6 @@
 
           if (menuTarget === 'presentation' || menuTarget === 'cv-page') {
             menuTarget = 'cv';
-          }
-
-          if (menuTarget === 'competences') {
-            menuTarget = 'projets';
           }
 
           document.querySelectorAll('.site-nav a').forEach(link => {
