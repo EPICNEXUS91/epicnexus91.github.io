@@ -420,3 +420,71 @@ section[id],
 .cv-block-section {
   scroll-margin-top: 85px;
 }
+/* Grille des portfolios (page d'accueil) */
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.hub-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hub-card-active:hover {
+  transform: translateY(-2px);
+  border-color: var(--navy);
+  box-shadow: 0 8px 20px rgba(11, 41, 66, 0.06);
+}
+
+.hub-card-soon {
+  background: var(--bg);
+  opacity: 0.78;
+}
+
+.hub-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hub-card h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.hub-card p {
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+  flex-grow: 1;
+}
+
+.hub-card-footer {
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.btn-disabled {
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 860px) {
+  .hub-grid {
+    grid-template-columns: 1fr;
+  }
+}
