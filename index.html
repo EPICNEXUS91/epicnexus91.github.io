@@ -3,11 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Joris Labbaye — Portfolios BUT GEII</title>
+  <title>Portfolio S1 — Joris Labbaye | BUT GEII</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700&family=IBM+Plex+Sans:wght@400;600&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <div id="auth-gate" style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:var(--bg,#0f1319);padding:24px;">
+    <form id="auth-form" style="width:100%;max-width:360px;background:var(--card,#181e27);border:1px solid var(--line,#2a323e);border-radius:14px;padding:24px;display:grid;gap:12px;">
+      <h2 style="margin:0;font-size:1.3rem;">Portfolio S1 — Accès privé</h2>
+      <p style="margin:0;font-size:.92rem;color:var(--soft,#9da8b8);">Entre le code pour afficher le portfolio.</p>
+      <input id="auth-input" type="password" autocomplete="current-password" placeholder="Code d’accès" required style="padding:10px 12px;border-radius:8px;border:1px solid var(--line,#2a323e);background:var(--bg,#0f1319);color:var(--ink,#edf0f5);">
+      <button type="submit" class="btn btn-primary" style="width:100%;">Déverrouiller</button>
+      <p id="auth-error" style="display:none;margin:0;font-size:.88rem;color:#e06c75;">Code incorrect.</p>
+    </form>
+  </div>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -16,32 +26,35 @@
         <span class="brand-title">Joris Labbaye</span>
       </div>
       <nav class="site-nav" aria-label="Navigation principale">
-        <a href="index.html" aria-current="page">Accueil</a>
-        <a href="#portfolios">Portfolios</a>
-        <a href="portfolio-s1.html">Portfolio S1</a>
-        <a href="assets/CV_Joris_Labbaye.pdf" target="_blank" rel="noopener">CV</a>
-        <a href="https://github.com/EPICNEXUS91" target="_blank" rel="noopener">GitHub</a>
+        <a href="index.html">← Accueil</a>
+        <a href="#accueil">Accueil</a>
+        <a href="#presentation">Présentation &amp; CV</a>
+        <a href="#projets">Projets</a>
+        <a href="#conclusion">Projet pro</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero">
+
+    <!-- 01 ACCUEIL -->
+    <section id="accueil" class="hero">
       <div class="container hero-grid">
         <div class="hero-content">
-          <p class="eyebrow">BUT GEII · Promo 2026–2029</p>
-          <h1>Joris Labbaye</h1>
+          <p class="eyebrow">Année 2026–2027 · Département GEII</p>
+          <h1>Portfolio S1</h1>
           <p class="hero-subtitle">
-            Étudiant en <strong>Génie Électrique et Informatique Industrielle</strong><br>
-            IUT de Sénart-Fontainebleau (Campus de Lieusaint)
+            Bachelor Universitaire de Technologie<br>
+            <strong>Génie Électrique et Informatique Industrielle</strong>
           </p>
           <p class="hero-meta">
-            Centralisation de mes portfolios universitaires, SAÉ et réalisations en électronique,
-            systèmes embarqués et robotique.
+            Réalisé par <strong>Joris Labbaye</strong> — Groupe C1<br>
+            IUT de Sénart-Fontainebleau (Campus de Lieusaint)
           </p>
+          <p>Objectif : une <strong>alternance dès la 2e année</strong>, idéalement dans l’aéronautique et l’aérospatial.</p>
           <div class="hero-actions">
-            <a href="portfolio-s1.html" class="btn btn-primary">Ouvrir le Portfolio S1</a>
-            <a href="assets/CV_Joris_Labbaye.pdf" class="btn btn-secondary" target="_blank" rel="noopener">Consulter mon CV</a>
+            <a href="#projets" class="btn btn-primary">Voir mes projets</a>
+            <a href="#cv" class="btn btn-secondary">Consulter mon CV</a>
           </div>
         </div>
 
@@ -51,42 +64,394 @@
       </div>
     </section>
 
-    <section id="portfolios" class="section">
+    <!-- 02 PRÉSENTATION -->
+    <section id="presentation" class="section">
       <div class="container">
         <div class="section-header">
-          <p class="section-index">01</p>
-          <h2>Portfolios</h2>
-          <p class="section-lead">
-            Accès direct aux dossiers semestriels au fur et à mesure de la formation.
-          </p>
+          <p class="section-index">02</p>
+          <h2>Présentation</h2>
         </div>
 
-        <div class="hub-grid">
-          <article class="hub-card">
-            <div class="hub-card-top">
-              <span class="tag">Semestre 1 · 2026–2027</span>
-              <span class="status">En ligne</span>
-            </div>
-            <h3>Portfolio S1 — BUT GEII</h3>
+        <div class="two-col">
+          <div class="text-block">
             <p>
-              Présentation, CV intégré, SAÉ 1.1 (variation de vitesse MCC), robot omnidirectionnel
-              Mecanum, bateau RC à jet d'eau et projet professionnel.
+              Étudiant en première année de <strong>BUT GEII</strong> à l'IUT de Sénart-Fontainebleau,
+              je suis titulaire d'un baccalauréat général (2026) avec les spécialités Mathématiques
+              et Sciences de l'Ingénieur.
             </p>
-            <div class="hub-card-footer">
-              <a href="portfolio-s1.html" class="btn btn-primary">Ouvrir le Portfolio S1 →</a>
-            </div>
-          </article>
+            <p>
+              Ce qui me motive le plus dans le GEII et dans mes projets, c'est le côté concret :
+              passer d'une idée sur le papier à un système qui fonctionne vraiment. J'aime relier
+              l'électronique, la programmation et la mécanique, et surtout comprendre ce qui cloche
+              lorsqu'un montage ne réagit pas comme prévu afin de le corriger par les essais et la mesure.
+            </p>
+            <p>
+              En dehors des cours, je m'investis depuis 5 ans au club de robotique de Longjumeau
+              (démonstrations à la Fête de la Science), je pratique l'escalade en compétition et
+              j'assiste des groupes sur via ferrata. J'ai également effectué une immersion chez
+              <strong>SiPearl</strong> (Massy) pour découvrir le travail sur cartes électroniques
+              et leurs outils de test.
+            </p>
+          </div>
         </div>
       </div>
     </section>
+
+    <!-- 03 CV -->
+    <section id="cv-page" class="section">
+      <div class="container">
+        <div id="cv" class="cv-block-section">
+          <div class="cv-header">
+            <h3>Curriculum Vitae (1 page)</h3>
+            <div class="cv-actions">
+              <a href="assets/CV_Joris_Labbaye.pdf" class="btn btn-primary" target="_blank" rel="noopener">Ouvrir le PDF</a>
+              <a href="assets/CV_Joris_Labbaye.pdf" class="btn btn-secondary" download>Télécharger</a>
+            </div>
+          </div>
+
+          <canvas class="cv-image" role="img" aria-label="CV de Joris Labbaye"></canvas>
+          <p id="cv-fallback" class="muted" style="display:none;margin-top:12px;">
+            Aperçu indisponible hors ligne ou sur ce navigateur. Utilise les boutons ci-dessus pour ouvrir ou télécharger le PDF.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 PROJETS ET SAE -->
+    <section id="projets" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-index">03</p>
+          <h2>Projets &amp; SAÉ</h2>
+          <p class="section-lead">
+            Les projets et la SAÉ présentés ci-dessous illustrent ma progression : besoin, contraintes, état d’avancement et compétences travaillées.
+          </p>
+        </div>
+
+        <!-- SAE 1.1 -->
+        <article class="project-card" id="sae11">
+          <div class="project-head">
+            <div>
+              <span class="tag">SAÉ 1.1 · Concevoir</span>
+              <h3>Variation de vitesse d’un moteur à courant continu</h3>
+            </div>
+          </div>
+
+          <p><strong>Objectif :</strong> concevoir la carte qui commande le variateur d’un moteur à courant continu AXEM (65 V, 8 A). Faire varier le rapport cyclique α change la tension moyenne du moteur, donc sa vitesse.</p>
+
+          <ol class="chain" aria-label="Chaîne fonctionnelle">
+            <li>Transformateur<br>240 V / 18 V</li>
+            <li>Pont de diodes<br>et 470 µF</li>
+            <li>LM7815<br>15 V continu</li>
+            <li>SG3525<br>PWM réglable</li>
+            <li>Variateur<br>et moteur</li>
+          </ol>
+
+          <div class="project-grid">
+            <div>
+              <h4>Cahier des charges</h4>
+              <ul>
+                <li>SG3525 et LM7815 imposés, alimentation par transformateur 240 V / 18 V.</li>
+                <li>Signal de 20 kHz, entre 0 et 15 V, avec α réglable de 0 à 1.</li>
+              </ul>
+
+              <h4>Alimentation 15 V</h4>
+              <p>Le pont de diodes redresse, le condensateur filtre et le LM7815 régule. Sur une charge de test de 220 Ω, le courant vaut 15 / 220 ≈ 68 mA. L’ondulation estimée est :</p>
+              <p class="formula">ΔU = I·T / (2C) ≈ 1,45 V</p>
+              <p>avec T = 20 ms et C = 470 µF. La tension d’entrée du régulateur reste ainsi au-dessus des 17,5 V nécessaires.</p>
+
+              <h4>Commande PWM</h4>
+              <p>Avec C<sub>T</sub> = 10 nF et R<sub>T</sub> = 6,8 kΩ, la fréquence théorique est :</p>
+              <p class="formula">f ≈ 1 / (0,7·R<sub>T</sub>·C<sub>T</sub>) ≈ 21 kHz</p>
+              <p>Chaque sortie du SG3525 est limitée à moins de 50 %. Pour couvrir 0 à 1, les sorties (broches 11 et 14) sont mises à la masse et le signal est pris sur la broche 13, avec une résistance de 1 kΩ vers le +15 V. On obtient un « NON-OU » des deux sorties. Un potentiomètre de 10 kΩ règle la tension V<sub>2</sub>, donc α.</p>
+
+              <h4>Mesures &amp; écart au relevé</h4>
+              <p>Sur la capture Keysight (DSOX2012A), on relève <strong>22,8 kHz</strong>, <strong>25,3 V crête-à-crête</strong> et un rapport cyclique positif de <strong>9,421 %</strong>. Cet écart par rapport aux 20–21 kHz / 0–15 V théoriques reste à vérifier sur banc (tolérances composants, réglage du potentiomètre et référence/sonde de mesure).</p>
+
+              <h4>Démarche</h4>
+              <p>Étude théorique, essais sur plaque d’essai, réalisation sur plaque à souder, puis mesures à l’oscilloscope.</p>
+
+              <h4>Compétences développées</h4>
+              <p>Dimensionner une alimentation à partir d’un cahier des charges, exploiter une documentation constructeur, câbler un circuit intégré et vérifier un montage à l’oscilloscope.</p>
+
+              <p class="resources"><strong>Ressources :</strong> sujet de la SAÉ 1.1, documentations SG3525 et LM7815, schémas de câblage.</p>
+            </div>
+          </div>
+
+          <div class="gallery">
+            <figure class="shot"><img src="assets/sae11-carte.jpg" alt="Carte électronique de la SAÉ 1.1 soudée sur plaque à trous" loading="lazy"><figcaption>La carte sur plaque à souder : alimentation 15 V et générateur PWM.</figcaption></figure>
+            <figure class="shot"><img src="assets/sae11-banc.jpg" alt="Banc de test avec le moteur et l’oscilloscope" loading="lazy"><figcaption>Le banc de test : moteur et oscilloscope.</figcaption></figure>
+            <figure class="shot"><img src="assets/sae11-pwm.jpg" alt="Signal PWM affiché à l’oscilloscope" loading="lazy"><figcaption>Le signal PWM relevé à l’oscilloscope (22,8 kHz, 25,3 Vcc, 9,421 %).</figcaption></figure>
+          </div>
+
+          <div class="project-footer">
+            <strong>Compétences associées :</strong> Concevoir · Réaliser · Vérifier
+          </div>
+        </article>
+
+        <!-- ROBOT MECANUM -->
+        <article class="project-card">
+          <div class="project-head">
+            <div>
+              <span class="tag">Projet personnel · Robotique</span>
+              <h3>Robot omnidirectionnel à roues Mecanum</h3>
+            </div>
+            <span class="status">Évolution en cours</span>
+          </div>
+
+          <div class="project-side">
+            <figure class="shot"><img src="assets/robot-mecanum.jpg" alt="Robot à roues Mecanum et tablette affichant son interface de pilotage" loading="lazy"><figcaption>Le robot et son interface web de pilotage (translation et rotation).</figcaption></figure>
+
+            <div class="project-grid">
+              <div>
+                <h4>Cahier des charges &amp; contraintes</h4>
+                <ul>
+                  <li>Faire évoluer une base roulante Arduino Uno R3 / L293D vers un pilotage Wi-Fi autour d'un <strong>Seeed Studio XIAO ESP32-C6</strong>.</li>
+                  <li>Prévoir l'ajout ultérieur d'un retour vidéo avec un module <strong>ESP32-S3-CAM</strong>.</li>
+                  <li><strong>Contraintes :</strong> compacité, alimentation embarquée, temps disponible entre les cours.</li>
+                </ul>
+
+                <h4>État d'avancement &amp; résultats</h4>
+                <ul>
+                  <li><strong>Matériel &amp; pilotage :</strong> base à roues Mecanum existante et transition vers le XIAO ESP32-C6.</li>
+                  <li><strong>Retour vidéo (ESP32-S3-CAM) :</strong> module non encore intégré à ce stade ; prévu dans la prochaine étape.</li>
+                </ul>
+              </div>
+
+              <div>
+                <h4>Compétences développées</h4>
+                <p>
+                  La conception d'une architecture matérielle et logicielle, la programmation embarquée
+                  et la démarche de vérification par essais.
+                </p>
+
+                <h4>Ressources</h4>
+                <p class="resources"><strong>Ressources :</strong> documentation Seeed Studio / Espressif, essais sur banc.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-footer">
+            <strong>Compétences associées :</strong> Concevoir · Vérifier · Programmation embarquée
+          </div>
+        </article>
+
+        <!-- BATEAU RC -->
+        <article class="project-card">
+          <div class="project-head">
+            <div>
+              <span class="tag">Projet personnel · Modélisme &amp; ESP32</span>
+              <h3>Bateau RC à propulsion jet d'eau</h3>
+            </div>
+            <span class="status">En cours de mise au point</span>
+          </div>
+
+          <div class="project-grid">
+            <div>
+              <h4>Cahier des charges &amp; contraintes</h4>
+              <ul>
+                <li>Concevoir un bateau RC piloté en Wi-Fi via un <strong>ESP32</strong> et une interface web.</li>
+                <li>Piloter la propulsion (brushless), la tuyère de direction (servo) et l'inversion de poussée (servo).</li>
+                <li><strong>Contraintes :</strong> étanchéité, encombrement interne, autonomie et délais de mise au point.</li>
+              </ul>
+
+              <h4>Résultats &amp; acquis précédents</h4>
+              <ul>
+                <li>Premier bateau RC (moteurs récupérés, hélices imprimées en 3D, liaison nRF24L01) présenté à la Fête de la Science.</li>
+                <li>Coque de catamaran bi-moteur imprimée en 3D (100 × 150 mm) avec tubes d'étambot graissés.</li>
+              </ul>
+            </div>
+
+            <div>
+              <h4>Compétences développées</h4>
+              <p>
+                Modélisation et fabrication d'une coque, intégration de composants électroniques,
+                commande de servomoteurs et programmation d'une interface de pilotage.
+              </p>
+
+              <h4>Ressources</h4>
+              <p class="resources"><strong>Ressources :</strong> FreeCAD, Bambu Studio, documentation ESP32.</p>
+            </div>
+          </div>
+
+          <div class="project-footer">
+            <strong>Compétences associées :</strong> Concevoir (CAO &amp; électronique) · Réaliser · Vérifier
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05 CONCLUSION ET PROJET PROFESSIONNEL -->
+    <section id="conclusion" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-index">04</p>
+          <h2>Conclusion &amp; projet professionnel</h2>
+        </div>
+
+        <div class="conclusion-card">
+          <p>
+            À travers mes projets personnels, mes années au club de robotique et ce premier semestre
+            de <strong>BUT GEII</strong>, j'ai confirmé mon envie de concevoir, câbler, programmer et
+            tester des systèmes concrets.
+          </p>
+          <p>
+            Mon objectif est de poursuivre en <strong>alternance dès la 2e année de BUT GEII</strong>,
+            idéalement dans l'<strong>aéronautique et l'aérospatial</strong>, afin d'apprendre au contact
+            de professionnels et de m'investir sur des projets techniques exigeants.
+          </p>
+          <p>
+            Pour préparer cette poursuite d'études, je souhaite continuer à consolider mes bases
+            en électronique, en programmation et en conception de systèmes embarqués. Les prochains
+            projets devront me permettre de progresser sur ces points et de mieux documenter mes
+            démarches, mes essais et leurs résultats.
+          </p>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>Joris Labbaye — jorislabbaye.fr · BUT GEII</p>
+      <p>Joris Labbaye — Portfolio S1 · BUT GEII · IUT de Sénart-Fontainebleau (Année 2026–2027)</p>
       <p><a href="https://github.com/EPICNEXUS91" target="_blank" rel="noopener">GitHub</a></p>
     </div>
   </footer>
+
+  <!-- NAVIGATION ONE-PAGE -->
+  <script>
+    document.querySelectorAll('.site-nav a, .hero-actions a').forEach(link => {
+      link.addEventListener('click', function(event) {
+        const href = this.getAttribute('href');
+        if (!href || !href.startsWith('#')) return;
+        const target = document.querySelector(href);
+
+        if (target) {
+          event.preventDefault();
+          history.pushState(null, '', href);
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    const sections = [
+      'accueil',
+      'presentation',
+      'cv-page',
+      'projets',
+      'conclusion'
+    ];
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          let menuTarget = entry.target.id;
+
+          if (menuTarget === 'presentation' || menuTarget === 'cv-page') {
+            menuTarget = 'presentation';
+          }
+
+          document.querySelectorAll('.site-nav a').forEach(link => {
+            if (link.getAttribute('href') === '#' + menuTarget) {
+              link.setAttribute('aria-current', 'page');
+            } else if (!link.getAttribute('href').endsWith('.html')) {
+              link.removeAttribute('aria-current');
+            }
+          });
+        }
+      });
+    }, {
+      rootMargin: '-20% 0px -65% 0px'
+    });
+
+    sections.forEach(id => {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    });
+
+    window.addEventListener('load', () => {
+      if (location.hash) {
+        const target = document.querySelector(location.hash);
+
+        if (target) {
+          setTimeout(() => {
+            target.scrollIntoView({ behavior: 'instant' });
+          }, 100);
+        }
+      }
+    });
+  </script>
+
+  <!-- AFFICHAGE DU CV PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    pdfjsLib.getDocument({
+      url: 'assets/CV_Joris_Labbaye.pdf',
+      isEvalSupported: false
+    }).promise
+      .then(d => d.getPage(1))
+      .then(p => {
+        const c = document.querySelector('canvas.cv-image');
+        const v = p.getViewport({ scale: 2.5 });
+
+        c.width = v.width;
+        c.height = v.height;
+
+        p.render({
+          canvasContext: c.getContext('2d'),
+          viewport: v
+        });
+      })
+      .catch(error => {
+        console.error('Erreur de chargement du CV :', error);
+        const fallback = document.getElementById('cv-fallback');
+        if (fallback) fallback.style.display = 'block';
+      });
+  </script>
+
+  <!-- VERROU PAR CODE (CÔTÉ NAVIGATEUR) -->
+  <script>
+    (function () {
+      const EXPECTED_HASH = 'CODE_HASH_HEX';
+      const STORAGE_KEY = 's1_unlocked_v1';
+      const gate = document.getElementById('auth-gate');
+      const form = document.getElementById('auth-form');
+      const input = document.getElementById('auth-input');
+      const error = document.getElementById('auth-error');
+
+      if (sessionStorage.getItem(STORAGE_KEY) === '1') {
+        gate.remove();
+        return;
+      }
+
+      document.body.style.overflow = 'hidden';
+
+      async function sha256Hex(text) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const hash = await sha256Hex(input.value.trim());
+        if (hash === EXPECTED_HASH) {
+          sessionStorage.setItem(STORAGE_KEY, '1');
+          document.body.style.overflow = '';
+          gate.remove();
+        } else {
+          error.style.display = 'block';
+          input.select();
+        }
+      });
+    })();
+  </script>
 
 </body>
 </html>
