@@ -111,9 +111,9 @@
       <div class="container">
         <div class="section-header">
           <p class="section-index">03</p>
-          <h2>Projets retenus</h2>
+          <h2>Projets &amp; SAÉ</h2>
           <p class="section-lead">
-            Les projets présentés ci-dessous illustrent ma progression : besoin, contraintes, état d’avancement et compétences travaillées.
+            Les projets et la SAÉ présentés ci-dessous illustrent ma progression : besoin, contraintes, état d’avancement et compétences travaillées.
           </p>
         </div>
 
@@ -126,6 +126,8 @@
             </div>
             <span class="status status-wip">Évolution en cours</span>
           </div>
+
+          <figure class="shot"><img src="assets/robot-mecanum.jpg" alt="Robot à roues Mecanum et tablette affichant son interface de pilotage" loading="lazy"><figcaption>Le robot et son interface web de pilotage (translation et rotation).</figcaption></figure>
 
           <div class="project-grid">
             <div>
@@ -202,6 +204,45 @@
             <strong>Compétences associées :</strong> Concevoir (CAO &amp; électronique) · Réaliser · Vérifier
           </div>
         </article>
+
+        <!-- SAE 1.1 -->
+        <article class="project-card" id="sae11">
+          <div class="project-head">
+            <div>
+              <span class="tag">SAÉ 1.1 · Concevoir</span>
+              <h3>Variation de vitesse d’un moteur à courant continu</h3>
+            </div>
+          </div>
+
+          <figure class="shot"><img src="assets/sae11-carte.jpg" alt="Carte électronique de la SAÉ 1.1 soudée sur plaque à trous" loading="lazy"><figcaption>La carte sur plaque à souder : alimentation 15 V et générateur PWM SG3525.</figcaption></figure>
+
+          <div class="project-grid">
+            <div>
+              <h4>Objectif</h4>
+              <p>Concevoir une carte électronique permettant de faire varier la vitesse d’un moteur à courant continu (65 V, 8 A) au moyen d’un signal PWM envoyé à son variateur.</p>
+              <h4>Contraintes</h4>
+              <ul>
+                <li>Générateur PWM <strong>SG3525</strong> et régulateur <strong>LM7815</strong> imposés.</li>
+                <li>Alimentation de la carte depuis un transformateur 240 V / 18 V.</li>
+                <li>Signal de 20 kHz, 0 à 15 V, à rapport cyclique réglable de 0 à 1.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Architecture de la carte</h4>
+              <ul>
+                <li><strong>Alimentation 15 V :</strong> pont de diodes, condensateur de filtrage de 470 µF et LM7815.</li>
+                <li><strong>Commande :</strong> SG3525 et potentiomètre de réglage du rapport cyclique.</li>
+              </ul>
+              <h4>Démarche</h4>
+              <p>Étude théorique, essais sur plaque d’essai, réalisation sur plaque à souder, puis mesures à l’oscilloscope.</p>
+            </div>
+          </div>
+
+          <div class="project-footer">
+            <strong>Compétences associées :</strong> Concevoir · Réaliser · Vérifier
+          </div>
+        </article>
+
 
 
       </div>
