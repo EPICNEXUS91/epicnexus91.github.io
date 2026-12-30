@@ -429,7 +429,7 @@ section[id],
 
 
 .hub-card {
-  background: var(--surface);
+  background: var(--bg);
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 26px;
@@ -441,7 +441,7 @@ section[id],
 
 .hub-card-active:hover {
   transform: translateY(-2px);
-  border-color: var(--navy);
+  border-color: var(--acc);
   box-shadow: 0 8px 20px rgba(11, 41, 66, 0.06);
 }
 
@@ -467,7 +467,7 @@ section[id],
 
 .hub-card p {
   font-size: 0.94rem;
-  color: var(--ink-soft);
+  color: var(--soft);
   flex-grow: 1;
 }
 
@@ -481,7 +481,7 @@ section[id],
   display: inline-block;
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--ink-soft);
+  color: var(--soft);
 }
 
 @media (max-width: 860px) {
