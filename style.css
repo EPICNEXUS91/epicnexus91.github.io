@@ -68,3 +68,5 @@ section[id],article[id],.cv-block-section{scroll-margin-top:90px}
 .chain li{flex:1 1 130px;margin:0;padding:10px;text-align:center;border:1px solid var(--acc);border-radius:8px;font-size:.88rem}
 .chain li:not(:last-child)::after{content:" →";color:var(--acc)}
 .formula{font-weight:600;text-align:center}
+.gallery{display:grid;gap:22px;margin:24px 0}
+.gallery .shot{margin:0}
