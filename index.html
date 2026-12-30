@@ -9,16 +9,6 @@
 </head>
 <body>
 
-  <div id="auth-gate" style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:var(--bg,#0f1319);padding:24px;">
-    <form id="auth-form" style="width:100%;max-width:360px;background:var(--card,#181e27);border:1px solid var(--line,#2a323e);border-radius:14px;padding:24px;display:grid;gap:12px;">
-      <h2 style="margin:0;font-size:1.3rem;">Portfolio S1 — Accès privé</h2>
-      <p style="margin:0;font-size:.92rem;color:var(--soft,#9da8b8);">Entre le code pour afficher le portfolio.</p>
-      <input id="auth-input" type="password" autocomplete="current-password" placeholder="Code d’accès" required style="padding:10px 12px;border-radius:8px;border:1px solid var(--line,#2a323e);background:var(--bg,#0f1319);color:var(--ink,#edf0f5);">
-      <button type="submit" class="btn btn-primary" style="width:100%;">Déverrouiller</button>
-      <p id="auth-error" style="display:none;margin:0;font-size:.88rem;color:#e06c75;">Code incorrect.</p>
-    </form>
-  </div>
-
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand">
@@ -414,43 +404,6 @@
         const fallback = document.getElementById('cv-fallback');
         if (fallback) fallback.style.display = 'block';
       });
-  </script>
-
-  <!-- VERROU PAR CODE (CÔTÉ NAVIGATEUR) -->
-  <script>
-    (function () {
-      const EXPECTED_HASH = 'CODE_HASH_HEX';
-      const STORAGE_KEY = 's1_unlocked_v1';
-      const gate = document.getElementById('auth-gate');
-      const form = document.getElementById('auth-form');
-      const input = document.getElementById('auth-input');
-      const error = document.getElementById('auth-error');
-
-      if (sessionStorage.getItem(STORAGE_KEY) === '1') {
-        gate.remove();
-        return;
-      }
-
-      document.body.style.overflow = 'hidden';
-
-      async function sha256Hex(text) {
-        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-      }
-
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const hash = await sha256Hex(input.value.trim());
-        if (hash === EXPECTED_HASH) {
-          sessionStorage.setItem(STORAGE_KEY, '1');
-          document.body.style.overflow = '';
-          gate.remove();
-        } else {
-          error.style.display = 'block';
-          input.select();
-        }
-      });
-    })();
   </script>
 
 </body>
