@@ -116,6 +116,62 @@
           </p>
         </div>
 
+        <!-- SAE 1.1 -->
+        <article class="project-card" id="sae11">
+          <div class="project-head">
+            <div>
+              <span class="tag">SAÉ 1.1 · Concevoir</span>
+              <h3>Variation de vitesse d’un moteur à courant continu</h3>
+            </div>
+          </div>
+
+          <p><strong>Objectif :</strong> concevoir la carte qui commande le variateur d’un moteur à courant continu AXEM (65 V, 8 A). Faire varier le rapport cyclique α change la tension moyenne du moteur, donc sa vitesse.</p>
+
+          <ol class="chain" aria-label="Chaîne fonctionnelle">
+            <li>Transformateur<br>240 V / 18 V</li>
+            <li>Pont de diodes<br>et 470 µF</li>
+            <li>LM7815<br>15 V continu</li>
+            <li>SG3525<br>PWM réglable</li>
+            <li>Variateur<br>et moteur</li>
+          </ol>
+
+          <div class="project-side">
+          <figure class="shot"><img src="assets/sae11-carte.jpg" alt="Carte électronique de la SAÉ 1.1 soudée sur plaque à trous" loading="lazy"><figcaption>La carte sur plaque à souder : alimentation 15 V et générateur PWM.</figcaption></figure>
+
+          <div class="project-grid">
+            <div>
+              <h4>Cahier des charges</h4>
+              <ul>
+                <li>SG3525 et LM7815 imposés, alimentation par transformateur 240 V / 18 V.</li>
+                <li>Signal de 20 kHz, entre 0 et 15 V, avec α réglable de 0 à 1.</li>
+              </ul>
+
+              <h4>Alimentation 15 V</h4>
+              <p>Le pont de diodes redresse, le condensateur filtre et le LM7815 régule. Sur une charge de test de 220 Ω, le courant vaut 15 / 220 ≈ 68 mA. L’ondulation estimée est :</p>
+              <p class="formula">ΔU = I·T / (2C) ≈ 1,45 V</p>
+              <p>avec T = 20 ms et C = 470 µF. La tension d’entrée du régulateur reste ainsi au-dessus des 17,5 V nécessaires.</p>
+
+              <h4>Commande PWM</h4>
+              <p>Avec C<sub>T</sub> = 10 nF et R<sub>T</sub> = 6,8 kΩ, la fréquence théorique est :</p>
+              <p class="formula">f ≈ 1 / (0,7·R<sub>T</sub>·C<sub>T</sub>) ≈ 21 kHz</p>
+              <p>Chaque sortie du SG3525 est limitée à moins de 50 %. Pour couvrir 0 à 1, les sorties (broches 11 et 14) sont mises à la masse et le signal est pris sur la broche 13, avec une résistance de 1 kΩ vers le +15 V. On obtient un « NON-OU » des deux sorties. Un potentiomètre de 10 kΩ règle la tension V<sub>2</sub>, donc α.</p>
+
+              <h4>Démarche</h4>
+              <p>Étude théorique, essais sur plaque d’essai, réalisation sur plaque à souder, puis mesures à l’oscilloscope.</p>
+
+              <h4>Compétences développées</h4>
+              <p>Dimensionner une alimentation à partir d’un cahier des charges, exploiter une documentation constructeur, câbler un circuit intégré et vérifier un montage à l’oscilloscope.</p>
+
+              <p class="resources"><strong>Ressources :</strong> sujet de la SAÉ 1.1, documentations SG3525 et LM7815, schémas de câblage.</p>
+            </div>
+          </div>
+          </div>
+
+          <div class="project-footer">
+            <strong>Compétences associées :</strong> Concevoir · Réaliser · Vérifier
+          </div>
+        </article>
+
         <!-- ROBOT MECANUM -->
         <article class="project-card">
           <div class="project-head">
@@ -207,43 +263,7 @@
           </div>
         </article>
 
-        <!-- SAE 1.1 -->
-        <article class="project-card" id="sae11">
-          <div class="project-head">
-            <div>
-              <span class="tag">SAÉ 1.1 · Concevoir</span>
-              <h3>Variation de vitesse d’un moteur à courant continu</h3>
-            </div>
-          </div>
-
-          <figure class="shot"><img src="assets/sae11-carte.jpg" alt="Carte électronique de la SAÉ 1.1 soudée sur plaque à trous" loading="lazy"><figcaption>La carte sur plaque à souder : alimentation 15 V et générateur PWM SG3525.</figcaption></figure>
-
-          <div class="project-grid">
-            <div>
-              <h4>Objectif</h4>
-              <p>Concevoir une carte électronique permettant de faire varier la vitesse d’un moteur à courant continu (65 V, 8 A) au moyen d’un signal PWM envoyé à son variateur.</p>
-              <h4>Contraintes</h4>
-              <ul>
-                <li>Générateur PWM <strong>SG3525</strong> et régulateur <strong>LM7815</strong> imposés.</li>
-                <li>Alimentation de la carte depuis un transformateur 240 V / 18 V.</li>
-                <li>Signal de 20 kHz, 0 à 15 V, à rapport cyclique réglable de 0 à 1.</li>
-              </ul>
-            </div>
-            <div>
-              <h4>Architecture de la carte</h4>
-              <ul>
-                <li><strong>Alimentation 15 V :</strong> pont de diodes, condensateur de filtrage de 470 µF et LM7815.</li>
-                <li><strong>Commande :</strong> SG3525 et potentiomètre de réglage du rapport cyclique.</li>
-              </ul>
-              <h4>Démarche</h4>
-              <p>Étude théorique, essais sur plaque d’essai, réalisation sur plaque à souder, puis mesures à l’oscilloscope.</p>
-            </div>
-          </div>
-
-          <div class="project-footer">
-            <strong>Compétences associées :</strong> Concevoir · Réaliser · Vérifier
-          </div>
-        </article>
+        
 
 
 
