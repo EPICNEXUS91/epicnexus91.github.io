@@ -129,12 +129,12 @@ main {
   padding: 40px 0;
 }
 
-.hero-grid {
+.hub-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 32px;
-  align-items: start;
+  grid-template-columns: minmax(0, 620px);
+  gap: 22px;
 }
+
 
 .hero h1 {
   font-size: clamp(2.4rem, 6vw, 4rem);
