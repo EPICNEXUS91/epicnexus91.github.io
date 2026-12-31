@@ -4,6 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio S1 — Joris Labbaye | BUT GEII</title>
+  <meta name="description" content="Portfolio Semestre 1 de Joris Labbaye en BUT GEII : CV, SAÉ 1.1 (variation de vitesse MCC), robot Mecanum et bateau RC.">
+  <link rel="canonical" href="https://jorislabbaye.fr/portfolio-s1.html">
+  <link rel="icon" href="assets/logo-iut.png">
+  <script>
+    (() => {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.dataset.theme = saved;
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700&family=IBM+Plex+Sans:wght@400;600&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -327,34 +338,49 @@
     });
   </script>
 
+  <!-- SYNCHRONISATION THÈME (si l'accueil est ouvert dans un autre onglet) -->
+  <script>
+    addEventListener('storage', e => {
+      if (e.key !== 'theme') return;
+      if (e.newValue === 'light' || e.newValue === 'dark') {
+        document.documentElement.dataset.theme = e.newValue;
+      } else {
+        delete document.documentElement.dataset.theme;
+      }
+    });
+  </script>
+
   <!-- AFFICHAGE DU CV PDF -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script>
-    pdfjsLib.GlobalWorkerOptions.workerSrc =
-      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    const fallback = document.getElementById('cv-fallback');
+    if (typeof pdfjsLib === 'undefined') {
+      if (fallback) fallback.style.display = 'block';
+    } else {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
-    pdfjsLib.getDocument({
-      url: 'assets/CV_Joris_Labbaye.pdf',
-      isEvalSupported: false
-    }).promise
-      .then(d => d.getPage(1))
-      .then(p => {
-        const c = document.querySelector('canvas.cv-image');
-        const v = p.getViewport({ scale: 2.5 });
+      pdfjsLib.getDocument({
+        url: 'assets/CV_Joris_Labbaye.pdf',
+        isEvalSupported: false
+      }).promise
+        .then(d => d.getPage(1))
+        .then(p => {
+          const c = document.querySelector('canvas.cv-image');
+          const v = p.getViewport({ scale: 2.5 });
 
-        c.width = v.width;
-        c.height = v.height;
+          c.width = v.width;
+          c.height = v.height;
 
-        p.render({
-          canvasContext: c.getContext('2d'),
-          viewport: v
+          return p.render({
+            canvasContext: c.getContext('2d'),
+            viewport: v
+          }).promise;
+        })
+        .catch(() => {
+          if (fallback) fallback.style.display = 'block';
         });
-      })
-      .catch(error => {
-        console.error('Erreur de chargement du CV :', error);
-        const fallback = document.getElementById('cv-fallback');
-        if (fallback) fallback.style.display = 'block';
-      });
+    }
   </script>
 
   <script>
