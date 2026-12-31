@@ -118,7 +118,7 @@
             </div>
           </div>
 
-          <p><strong>En bref (côté RH / encadrement) :</strong> concevoir et câbler la carte de commande qui permet de régler la vitesse d'un moteur industriel (AXEM 65 V, 8 A) en modulant l'énergie qui lui est envoyée, puis vérifier le fonctionnement réel aux instruments de mesure.</p>
+          <p><strong>En bref :</strong> concevoir et tester la carte qui règle la vitesse d'un moteur industriel (AXEM 65 V, 8 A) en faisant varier le rapport cyclique α d'un signal PWM.</p>
 
           <ol class="chain" aria-label="Chaîne fonctionnelle">
             <li>Transformateur<br>240 V / 18 V</li>
@@ -130,27 +130,15 @@
 
           <div class="project-grid">
             <div>
-              <h4>Cahier des charges</h4>
+              <h4>Conception &amp; calculs</h4>
               <ul>
-                <li>SG3525 et LM7815 imposés, alimentation par transformateur 240 V / 18 V.</li>
-                <li>Signal de 20 kHz, entre 0 et 15 V, avec α réglable de 0 à 1.</li>
+                <li><strong>Alimentation 15 V :</strong> redressement, filtrage (470 µF) et régulation LM7815. Sur 220 Ω (68 mA), l'ondulation vaut ΔU = I·T/(2C) ≈ 1,45 V, maintenant l'entrée au-dessus de 17,5 V.</li>
+                <li><strong>Commande PWM :</strong> avec R<sub>T</sub> = 6,8 kΩ et C<sub>T</sub> = 10 nF, f ≈ 1/(0,7·R<sub>T</sub>·C<sub>T</sub>) ≈ 21 kHz. Pour couvrir α de 0 à 1, les broches 11 et 14 du SG3525 sont à la masse et le signal est prélevé sur la broche 13 (pull-up 1 kΩ au +15 V).</li>
               </ul>
 
-              <h4>Alimentation 15 V</h4>
-              <p>Le pont de diodes redresse, le condensateur filtre et le LM7815 régule. Sur une charge de test de 220 Ω, le courant vaut 15 / 220 ≈ 68 mA. L’ondulation estimée est :</p>
-              <p class="formula">ΔU = I·T / (2C) ≈ 1,45 V</p>
-              <p>avec T = 20 ms et C = 470 µF. La tension d’entrée du régulateur reste ainsi au-dessus des 17,5 V nécessaires.</p>
-
-              <h4>Commande PWM</h4>
-              <p>Avec C<sub>T</sub> = 10 nF et R<sub>T</sub> = 6,8 kΩ, la fréquence théorique est :</p>
-              <p class="formula">f ≈ 1 / (0,7·R<sub>T</sub>·C<sub>T</sub>) ≈ 21 kHz</p>
-              <p>Chaque sortie du SG3525 est limitée à moins de 50 %. Pour couvrir 0 à 1, les sorties (broches 11 et 14) sont mises à la masse et le signal est pris sur la broche 13, avec une résistance de 1 kΩ vers le +15 V. On obtient un « NON-OU » des deux sorties. Un potentiomètre de 10 kΩ règle la tension V<sub>2</sub>, donc α.</p>
-
-              <h4>Mesures &amp; analyse technique (niveau ingénieur)</h4>
-              <p>Sur la capture Keysight (DSOX2012A), on relève <strong>22,8 kHz</strong>, <strong>25,3 V crête-à-crête</strong> et un rapport cyclique positif de <strong>9,421 %</strong>. L'écart fréquentiel (~8–14 % vs 20–21 kHz) s'explique par les tolérances de R<sub>T</sub>/C<sub>T</sub> et le coefficient de la datasheet ; l'amplitude crête-à-crête et le duty cycle bas indiquent un point de consigne V<sub>2</sub> en cours d'ajustement ainsi qu'une vérification de masse/référence et de compensation de sonde à reprendre sur banc.</p>
-
-              <h4>Démarche</h4>
-              <p>Étude théorique, essais sur plaque d’essai, réalisation sur plaque à souder, puis mesures à l’oscilloscope.</p>
+              <h4>Mesures &amp; conclusion</h4>
+              <p>Au Keysight DSOX2012A : <strong>22,8 kHz</strong>, <strong>25,3 V<sub>cc</sub></strong> et rapport cyclique positif de <strong>9,421 %</strong>. L'écart avec les 20–21 kHz / 0–15 V théoriques tient aux tolérances R<sub>T</sub>/C<sub>T</sub>, au réglage de V<sub>2</sub> et à la sonde/masse à recaler sur banc.</p>
+              <p>La carte valide le principe de régulation et de génération PWM, avec une reprise de mesure prévue pour caler le signal sur le variateur. <strong>Compétences associées :</strong> Concevoir · Réaliser · Vérifier.</p>
             </div>
           </div>
 
@@ -158,12 +146,6 @@
             <figure class="shot"><img src="assets/sae11-carte.jpg" alt="Carte électronique de la SAÉ 1.1 soudée sur plaque à trous" loading="lazy"><figcaption>La carte sur plaque à souder : alimentation 15 V et générateur PWM.</figcaption></figure>
             <figure class="shot"><img src="assets/sae11-banc.jpg" alt="Banc de test avec le moteur et l’oscilloscope" loading="lazy"><figcaption>Le banc de test : moteur et oscilloscope.</figcaption></figure>
             <figure class="shot"><img src="assets/sae11-pwm.jpg" alt="Signal PWM affiché à l’oscilloscope" loading="lazy"><figcaption>Le signal PWM relevé à l’oscilloscope (22,8 kHz, 25,3 Vcc, 9,421 %).</figcaption></figure>
-          </div>
-
-          <div class="project-footer">
-            <h4>Conclusion du projet</h4>
-            <p>Montage fonctionnel sur le principe de génération PWM et de régulation d'alimentation, avec une reprise de métrologie prévue pour recaler l'amplitude et le rapport cyclique sur le variateur.</p>
-            <strong>Compétences associées :</strong> Concevoir · Réaliser · Vérifier
           </div>
         </article>
 
@@ -194,22 +176,11 @@
                   <li><strong>Matériel &amp; pilotage :</strong> base à roues Mecanum existante et transition vers le XIAO ESP32-C6.</li>
                   <li><strong>Retour vidéo (ESP32-S3-CAM) :</strong> module non encore intégré à ce stade ; prévu dans la prochaine étape.</li>
                 </ul>
-              </div>
 
-              <div>
-                <h4>Compétences développées</h4>
-                <p>
-                  La conception d'une architecture matérielle et logicielle, la programmation embarquée
-                  et la démarche de vérification par essais.
-                </p>
+                <h4>Conclusion</h4>
+                <p>La cinématique omnidirectionnelle et la migration Wi-Fi sont engagées ; l'intégration du flux vidéo ESP32-S3-CAM reste la prochaine étape de validation. <strong>Compétences associées :</strong> Concevoir · Vérifier · Programmation embarquée.</p>
               </div>
             </div>
-          </div>
-
-          <div class="project-footer">
-            <h4>Conclusion du projet</h4>
-            <p>La cinématique omnidirectionnelle et la migration Wi-Fi sont engagées ; l'intégration du flux vidéo ESP32-S3-CAM reste la prochaine étape de validation.</p>
-            <strong>Compétences associées :</strong> Concevoir · Vérifier · Programmation embarquée
           </div>
         </article>
 
@@ -237,21 +208,10 @@
                 <li>Premier bateau RC (moteurs récupérés, hélices imprimées en 3D, liaison nRF24L01) présenté à la Fête de la Science.</li>
                 <li>Coque de catamaran bi-moteur imprimée en 3D (100 × 150 mm) avec tubes d'étambot graissés.</li>
               </ul>
-            </div>
 
-            <div>
-              <h4>Compétences développées</h4>
-              <p>
-                Modélisation et fabrication d'une coque, intégration de composants électroniques,
-                commande de servomoteurs et programmation d'une interface de pilotage.
-              </p>
+              <h4>Conclusion</h4>
+              <p>Les acquis de CAO et de motorisation navale sont validés ; la mise au point finale porte sur l'étanchéité et l'intégration du pilotage ESP32. <strong>Compétences associées :</strong> Concevoir (CAO &amp; électronique) · Réaliser · Vérifier.</p>
             </div>
-          </div>
-
-          <div class="project-footer">
-            <h4>Conclusion du projet</h4>
-            <p>Les acquis de CAO et de motorisation navale sont validés ; la mise au point finale porte sur l'étanchéité et l'intégration du pilotage ESP32.</p>
-            <strong>Compétences associées :</strong> Concevoir (CAO &amp; électronique) · Réaliser · Vérifier
           </div>
         </article>
       </div>
