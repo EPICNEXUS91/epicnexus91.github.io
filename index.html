@@ -4,6 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Joris Labbaye — Portfolios BUT GEII</title>
+  <meta name="description" content="Portfolio de Joris Labbaye, étudiant en BUT GEII à l'IUT de Sénart-Fontainebleau : SAÉ, électronique, systèmes embarqués et CV.">
+  <link rel="canonical" href="https://jorislabbaye.fr/">
+  <link rel="icon" href="assets/logo-iut.png">
+  <script>
+    (() => {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.dataset.theme = saved;
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700&family=IBM+Plex+Sans:wght@400;600&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -21,6 +32,7 @@
         <a href="portfolio-s1.html">Portfolio S1</a>
         <a href="assets/CV_Joris_Labbaye.pdf" target="_blank" rel="noopener">CV</a>
         <a href="https://github.com/EPICNEXUS91" target="_blank" rel="noopener">GitHub</a>
+        <button type="button" id="theme-toggle" class="theme-btn" aria-label="Basculer le thème">Sombre</button>
       </nav>
     </div>
   </header>
@@ -86,6 +98,28 @@
       <p><a href="https://github.com/EPICNEXUS91" target="_blank" rel="noopener">GitHub</a></p>
     </div>
   </footer>
+
+  <script>
+    (() => {
+      const btn = document.getElementById('theme-toggle');
+      const root = document.documentElement;
+      const prefersDark = () => matchMedia('(prefers-color-scheme: dark)').matches;
+      const current = () => root.dataset.theme || (prefersDark() ? 'dark' : 'light');
+
+      const syncLabel = () => {
+        btn.textContent = current() === 'dark' ? 'Clair' : 'Sombre';
+      };
+
+      syncLabel();
+
+      btn.addEventListener('click', () => {
+        const next = current() === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        localStorage.setItem('theme', next);
+        syncLabel();
+      });
+    })();
+  </script>
 
 </body>
 </html>
