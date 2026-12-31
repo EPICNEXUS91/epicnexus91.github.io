@@ -132,7 +132,7 @@
               <ul>
                 <li><strong>Alimentation :</strong> redressement, filtrage, puis régulation à 15 V.</li>
                 <li><strong>Commande :</strong> le SG3525 génère le signal, réglé par un potentiomètre.</li>
-                <li><strong>Mesures :</strong> 22,8 kHz (20 kHz demandés), palier haut d’environ 15 V, rapport cyclique de 9,4 % sur le relevé.</li>
+                <li><strong>Mesures :</strong> 22,8 kHz (20 kHz demandés), 25,3 V<sub>cc</sub> relevés au Keysight, rapport cyclique de 9,4 %.</li>
               </ul>
 
               <h4>Conclusion</h4>
@@ -242,7 +242,7 @@
           </p>
           <p>
             Mon objectif est de poursuivre en <strong>alternance dès la 2e année de BUT GEII</strong>,
-            idéalement dans l'<strong>aéronautique et l'aérospatial</strong>, afin d'apprendre au contact
+            orienté <strong>automatisation navale</strong> et systèmes embarqués, afin d'apprendre au contact
             de professionnels et de m'investir sur des projets techniques exigeants.
           </p>
           <p>
@@ -357,9 +357,13 @@
       });
   </script>
 
-<script>
-  const majEntete=()=>{const h=document.querySelector('.site-header');document.documentElement.style.setProperty('--hh',(getComputedStyle(h).position==='sticky'?h.offsetHeight:0)+'px')};
-  addEventListener('resize',majEntete);majEntete();
-</script>
+  <script>
+    const majEntete = () => {
+      const h = document.querySelector('.site-header');
+      document.documentElement.style.setProperty('--hh', (getComputedStyle(h).position === 'sticky' ? h.offsetHeight : 0) + 'px');
+    };
+    addEventListener('resize', majEntete);
+    majEntete();
+  </script>
 </body>
 </html>
