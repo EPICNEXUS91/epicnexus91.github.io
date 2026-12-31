@@ -4,17 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio S1 — Joris Labbaye | BUT GEII</title>
-  <meta name="description" content="Portfolio Semestre 1 de Joris Labbaye en BUT GEII : CV, SAÉ 1.1 (variation de vitesse MCC), robot Mecanum et bateau RC.">
-  <link rel="canonical" href="https://jorislabbaye.fr/portfolio-s1.html">
-  <link rel="icon" href="assets/logo-iut.png">
-  <script>
-    (() => {
-      const saved = localStorage.getItem('theme');
-      if (saved === 'light' || saved === 'dark') {
-        document.documentElement.dataset.theme = saved;
-      }
-    })();
-  </script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700&family=IBM+Plex+Sans:wght@400;600&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -39,25 +28,25 @@
   <main>
 
     <!-- EN-TÊTE PORTFOLIO S1 -->
-    <section id="accueil" class="section" style="padding:36px 0 12px;">
+    <section id="accueil" class="section">
       <div class="container hero-grid">
         <div class="hero-content">
           <p class="eyebrow">Année 2026–2027 · Département Génie Électrique et Informatique Industrielle · Groupe C1</p>
-          <h1 style="font-size:2.4rem;margin-bottom:6px;">Portfolio S1</h1>
-          <div class="hero-actions" style="margin-top:0;">
+          <h1>Portfolio S1</h1>
+          <div class="hero-actions">
             <a href="#projets" class="btn btn-primary">Voir mes projets</a>
-            <a href="#cv" class="btn btn-secondary">Consulter mon CV</a>
+            <a href="#cv-page" class="btn btn-secondary">Consulter mon CV</a>
           </div>
         </div>
 
         <div class="hero-badge">
           <img src="assets/photo-joris.jpg" alt="Photo de Joris Labbaye" class="hero-photo">
-          <img src="assets/logo-iut.png" alt="Logo IUT de Sénart-Fontainebleau" class="hero-logo" style="width:240px;">
+          <img src="assets/logo-iut.png" alt="Logo IUT de Sénart-Fontainebleau" class="hero-logo">
         </div>
       </div>
     </section>
 
-    <!-- 02 CV -->
+    <!-- 01 CV -->
     <section id="cv-page" class="section">
       <div class="container">
         <div id="cv" class="cv-block-section">
@@ -77,7 +66,7 @@
       </div>
     </section>
 
-    <!-- 03 PRÉSENTATION -->
+    <!-- 02 PRÉSENTATION -->
     <section id="presentation" class="section">
       <div class="container">
         <div class="section-header">
@@ -110,7 +99,7 @@
       </div>
     </section>
 
-    <!-- 04 PROJETS ET SAE -->
+    <!-- 03 PROJETS ET SAÉ -->
     <section id="projets" class="section">
       <div class="container">
         <div class="section-header">
@@ -121,7 +110,7 @@
           </p>
         </div>
 
-        <!-- SAE 1.1 -->
+        <!-- SAÉ 1.1 -->
         <article class="project-card" id="sae11">
           <div class="project-head">
             <div>
@@ -143,7 +132,7 @@
               <ul>
                 <li><strong>Alimentation :</strong> redressement, filtrage, puis régulation à 15 V.</li>
                 <li><strong>Commande :</strong> le SG3525 génère le signal, réglé par un potentiomètre.</li>
-                <li><strong>Mesures :</strong> 22,8 kHz (20 kHz demandés), 25,3 V<sub>cc</sub> relevés au Keysight, rapport cyclique de 9,4 %.</li>
+                <li><strong>Mesures :</strong> 22,8 kHz (20 kHz demandés), 25,3 V<sub>cc</sub> relevés au Keysight en amont de la régulation (à vérifier après le LM7815), rapport cyclique de 9,4 %.</li>
               </ul>
 
               <h4>Conclusion</h4>
@@ -153,7 +142,26 @@
 
           <aside class="calc">
             <h4>Schéma &amp; équations</h4>
-            <svg viewBox="0 0 552 74" role="img" aria-label="Schéma : transformateur, pont et filtre, régulateur LM7815, générateur SG3525" style="width:100%;height:auto;font-size:13px" fill="currentColor" text-anchor="middle"><rect x="1" y="10" width="120" height="54" rx="6" fill="none" stroke="currentColor"/><text x="61" y="33">Transfo</text><text x="61" y="51">240 V / 18 V</text><path d="M121 37h24m-7-5 7 5-7 5" fill="none" stroke="currentColor"/><rect x="145" y="10" width="120" height="54" rx="6" fill="none" stroke="currentColor"/><text x="205" y="33">Pont + C</text><text x="205" y="51">470 µF</text><path d="M265 37h24m-7-5 7 5-7 5" fill="none" stroke="currentColor"/><rect x="289" y="10" width="120" height="54" rx="6" fill="none" stroke="currentColor"/><text x="349" y="33">LM7815</text><text x="349" y="51">15 V</text><path d="M409 37h24m-7-5 7 5-7 5" fill="none" stroke="currentColor"/><rect x="431" y="10" width="120" height="54" rx="6" fill="none" stroke="currentColor"/><text x="491" y="33">SG3525</text><text x="491" y="51">PWM</text></svg>
+            <svg viewBox="0 0 560 74" role="img" aria-label="Schéma : transformateur, pont et filtre, régulateur LM7815, générateur SG3525" style="width:100%;height:auto;font-size:13px" fill="currentColor" text-anchor="middle">
+              <rect x="4" y="10" width="120" height="54" rx="6" fill="none" stroke="currentColor"/>
+              <text x="64" y="33">Transfo</text>
+              <text x="64" y="51">240 V / 18 V</text>
+              <path d="M124 37h24m-7-5 7 5-7 5" fill="none" stroke="currentColor"/>
+
+              <rect x="148" y="10" width="120" height="54" rx="6" fill="none" stroke="currentColor"/>
+              <text x="208" y="33">Pont + C</text>
+              <text x="208" y="51">470 µF</text>
+              <path d="M268 37h24m-7-5 7 5-7 5" fill="none" stroke="currentColor"/>
+
+              <rect x="292" y="10" width="120" height="54" rx="6" fill="none" stroke="currentColor"/>
+              <text x="352" y="33">LM7815</text>
+              <text x="352" y="51">15 V</text>
+              <path d="M412 37h24m-7-5 7 5-7 5" fill="none" stroke="currentColor"/>
+
+              <rect x="436" y="10" width="120" height="54" rx="6" fill="none" stroke="currentColor"/>
+              <text x="496" y="33">SG3525</text>
+              <text x="496" y="51">PWM</text>
+            </svg>
             <p><strong>Ondulation de l’alimentation</strong> (charge de test de 220 Ω) :<br>ΔU = I·T / (2C) ≈ 1,45 V, avec I ≈ 68 mA, T = 20 ms et C = 470 µF.</p>
             <p><strong>Fréquence du signal PWM :</strong><br>f ≈ 1 / (0,7·R<sub>T</sub>·C<sub>T</sub>) ≈ 21 kHz, avec R<sub>T</sub> = 6,8 kΩ et C<sub>T</sub> = 10 nF.</p>
           </aside>
@@ -237,7 +245,7 @@
       </div>
     </section>
 
-    <!-- 05 CONCLUSION ET PROJET PROFESSIONNEL -->
+    <!-- 04 CONCLUSION ET PROJET PROFESSIONNEL -->
     <section id="conclusion" class="section">
       <div class="container">
         <div class="section-header">
@@ -294,13 +302,7 @@
       });
     });
 
-    const sections = [
-      'accueil',
-      'cv-page',
-      'presentation',
-      'projets',
-      'conclusion'
-    ];
+    const sections = ['accueil', 'cv-page', 'presentation', 'projets', 'conclusion'];
 
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -328,7 +330,6 @@
     window.addEventListener('load', () => {
       if (location.hash) {
         const target = document.querySelector(location.hash);
-
         if (target) {
           setTimeout(() => {
             target.scrollIntoView({ behavior: 'instant' });
@@ -338,55 +339,43 @@
     });
   </script>
 
-  <!-- SYNCHRONISATION THÈME (si l'accueil est ouvert dans un autre onglet) -->
-  <script>
-    addEventListener('storage', e => {
-      if (e.key !== 'theme') return;
-      if (e.newValue === 'light' || e.newValue === 'dark') {
-        document.documentElement.dataset.theme = e.newValue;
-      } else {
-        delete document.documentElement.dataset.theme;
-      }
-    });
-  </script>
-
   <!-- AFFICHAGE DU CV PDF -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script>
-    const fallback = document.getElementById('cv-fallback');
-    if (typeof pdfjsLib === 'undefined') {
-      if (fallback) fallback.style.display = 'block';
-    } else {
-      pdfjsLib.GlobalWorkerOptions.workerSrc =
-        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
-      pdfjsLib.getDocument({
-        url: 'assets/CV_Joris_Labbaye.pdf',
-        isEvalSupported: false
-      }).promise
-        .then(d => d.getPage(1))
-        .then(p => {
-          const c = document.querySelector('canvas.cv-image');
-          const v = p.getViewport({ scale: 2.5 });
+    pdfjsLib.getDocument({
+      url: 'assets/CV_Joris_Labbaye.pdf',
+      isEvalSupported: false
+    }).promise
+      .then(d => d.getPage(1))
+      .then(p => {
+        const c = document.querySelector('canvas.cv-image');
+        const v = p.getViewport({ scale: 2.5 });
 
-          c.width = v.width;
-          c.height = v.height;
+        c.width = v.width;
+        c.height = v.height;
 
-          return p.render({
-            canvasContext: c.getContext('2d'),
-            viewport: v
-          }).promise;
-        })
-        .catch(() => {
-          if (fallback) fallback.style.display = 'block';
+        p.render({
+          canvasContext: c.getContext('2d'),
+          viewport: v
         });
-    }
+      })
+      .catch(error => {
+        console.error('Erreur de chargement du CV :', error);
+        const fallback = document.getElementById('cv-fallback');
+        if (fallback) fallback.style.display = 'block';
+      });
   </script>
 
   <script>
     const majEntete = () => {
       const h = document.querySelector('.site-header');
-      document.documentElement.style.setProperty('--hh', (getComputedStyle(h).position === 'sticky' ? h.offsetHeight : 0) + 'px');
+      document.documentElement.style.setProperty(
+        '--hh',
+        (getComputedStyle(h).position === 'sticky' ? h.offsetHeight : 0) + 'px'
+      );
     };
     addEventListener('resize', majEntete);
     majEntete();
