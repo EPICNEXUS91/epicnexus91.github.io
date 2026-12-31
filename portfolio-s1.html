@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html class="plein-ecran" lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -356,5 +356,9 @@
       });
   </script>
 
+<script>
+  const majEntete=()=>{const h=document.querySelector('.site-header');document.documentElement.style.setProperty('--hh',(getComputedStyle(h).position==='sticky'?h.offsetHeight:0)+'px')};
+  addEventListener('resize',majEntete);majEntete();
+</script>
 </body>
 </html>
