@@ -4,12 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Joris Labbaye — Portfolios BUT GEII</title>
-  <meta name="description" content="Portfolio de Joris Labbaye, étudiant en BUT GEII à l'IUT de Sénart-Fontainebleau : SAÉ, électronique, systèmes embarqués et CV.">
-  <link rel="canonical" href="https://jorislabbaye.fr/">
-  <link rel="icon" href="assets/logo-iut.png">
   <script>
     (() => {
-      const saved = localStorage.getItem('theme');
+      const saved = localStorage.getItem('theme-preference');
       if (saved === 'light' || saved === 'dark') {
         document.documentElement.dataset.theme = saved;
       }
@@ -32,8 +29,10 @@
         <a href="portfolio-s1.html">Portfolio S1</a>
         <a href="assets/CV_Joris_Labbaye.pdf" target="_blank" rel="noopener">CV</a>
         <a href="https://github.com/EPICNEXUS91" target="_blank" rel="noopener">GitHub</a>
-        <button type="button" id="theme-toggle" class="theme-btn" aria-label="Basculer le thème">Sombre</button>
       </nav>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
+        Mode sombre
+      </button>
     </div>
   </header>
 
@@ -101,22 +100,35 @@
 
   <script>
     (() => {
-      const btn = document.getElementById('theme-toggle');
+      const key = 'theme-preference';
       const root = document.documentElement;
-      const prefersDark = () => matchMedia('(prefers-color-scheme: dark)').matches;
-      const current = () => root.dataset.theme || (prefersDark() ? 'dark' : 'light');
+      const btn = document.getElementById('theme-toggle');
+      const media = window.matchMedia('(prefers-color-scheme: dark)');
 
-      const syncLabel = () => {
-        btn.textContent = current() === 'dark' ? 'Clair' : 'Sombre';
+      const getEffectiveTheme = () => {
+        const saved = localStorage.getItem(key);
+        if (saved === 'light' || saved === 'dark') return saved;
+        return media.matches ? 'dark' : 'light';
       };
 
-      syncLabel();
+      const syncButton = () => {
+        if (!btn) return;
+        const isDark = getEffectiveTheme() === 'dark';
+        btn.setAttribute('aria-pressed', String(isDark));
+        btn.textContent = isDark ? 'Mode clair' : 'Mode sombre';
+      };
 
-      btn.addEventListener('click', () => {
-        const next = current() === 'dark' ? 'light' : 'dark';
+      syncButton();
+
+      btn?.addEventListener('click', () => {
+        const next = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
         root.dataset.theme = next;
-        localStorage.setItem('theme', next);
-        syncLabel();
+        localStorage.setItem(key, next);
+        syncButton();
+      });
+
+      media.addEventListener?.('change', () => {
+        if (!localStorage.getItem(key)) syncButton();
       });
     })();
   </script>
