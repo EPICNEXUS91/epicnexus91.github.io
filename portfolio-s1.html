@@ -4,6 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio S1 — Joris Labbaye | BUT GEII</title>
+  <script>
+    (() => {
+      const saved = localStorage.getItem('theme-preference');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.dataset.theme = saved;
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700&family=IBM+Plex+Sans:wght@400;600&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -22,6 +30,9 @@
         <a href="#projets">Projets</a>
         <a href="#conclusion">Projet pro</a>
       </nav>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
+        Mode sombre
+      </button>
     </div>
   </header>
 
@@ -283,6 +294,42 @@
     </div>
   </footer>
 
+  <!-- BOUTON CLAIR / SOMBRE -->
+  <script>
+    (() => {
+      const key = 'theme-preference';
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      const media = window.matchMedia('(prefers-color-scheme: dark)');
+
+      const getEffectiveTheme = () => {
+        const saved = localStorage.getItem(key);
+        if (saved === 'light' || saved === 'dark') return saved;
+        return media.matches ? 'dark' : 'light';
+      };
+
+      const syncButton = () => {
+        if (!btn) return;
+        const isDark = getEffectiveTheme() === 'dark';
+        btn.setAttribute('aria-pressed', String(isDark));
+        btn.textContent = isDark ? 'Mode clair' : 'Mode sombre';
+      };
+
+      syncButton();
+
+      btn?.addEventListener('click', () => {
+        const next = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        localStorage.setItem(key, next);
+        syncButton();
+      });
+
+      media.addEventListener?.('change', () => {
+        if (!localStorage.getItem(key)) syncButton();
+      });
+    })();
+  </script>
+
   <!-- NAVIGATION ONE-PAGE -->
   <script>
     document.querySelectorAll('.site-nav a, .hero-actions a').forEach(link => {
@@ -310,9 +357,10 @@
           const menuTarget = entry.target.id === 'accueil' ? 'cv-page' : entry.target.id;
 
           document.querySelectorAll('.site-nav a').forEach(link => {
-            if (link.getAttribute('href') === '#' + menuTarget) {
+            const href = link.getAttribute('href') || '';
+            if (href === '#' + menuTarget) {
               link.setAttribute('aria-current', 'page');
-            } else if (!link.getAttribute('href').endsWith('.html')) {
+            } else if (!href.endsWith('.html')) {
               link.removeAttribute('aria-current');
             }
           });
@@ -369,9 +417,11 @@
       });
   </script>
 
+  <!-- HAUTEUR D'EN-TÊTE STICKY -->
   <script>
     const majEntete = () => {
       const h = document.querySelector('.site-header');
+      if (!h) return;
       document.documentElement.style.setProperty(
         '--hh',
         (getComputedStyle(h).position === 'sticky' ? h.offsetHeight : 0) + 'px'
