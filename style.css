@@ -1,15 +1,15 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --bg: #f6f7f9;
-  --card: #fff;
+  --card: #ffffff;
   --ink: #141a22;
   --soft: #586474;
   --line: #e2e6ec;
   --acc: #1e5a46;
-  --on: #fff;
+  --on: #ffffff;
 }
 
-:root[data-theme="dark"] {
+html[data-theme="dark"] {
   color-scheme: dark;
   --bg: #0f1319;
   --card: #181e27;
@@ -20,20 +20,15 @@
   --on: #0f1319;
 }
 
-:root[data-theme="light"] {
+html[data-theme="light"] {
   color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0f1319;
-    --card: #181e27;
-    --ink: #edf0f5;
-    --soft: #9da8b8;
-    --line: #2a323e;
-    --acc: #72c7a5;
-    --on: #0f1319;
-  }
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --ink: #141a22;
+  --soft: #586474;
+  --line: #e2e6ec;
+  --acc: #1e5a46;
+  --on: #ffffff;
 }
 
 * {
@@ -44,17 +39,21 @@
 
 html {
   scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--ink);
 }
 
 body {
   font: 16px/1.65 "IBM Plex Sans", Arial, sans-serif;
   background: var(--bg);
   color: var(--ink);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 h1, h2, h3, h4, .brand-title {
   font-family: "Roboto Condensed", "Arial Narrow", sans-serif;
   line-height: 1.2;
+  color: var(--ink);
 }
 
 a {
@@ -168,7 +167,7 @@ li::marker {
 
 .hero {
   padding: 72px 0;
-  background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 11%, var(--bg)), var(--bg) 65%);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 14%, var(--bg)), var(--bg) 65%);
 }
 
 .hero-grid {
@@ -224,7 +223,7 @@ small,
 .hero-logo {
   display: block;
   width: 240px;
-  background: #fff;
+  background: #ffffff;
   padding: 14px;
   border-radius: 16px;
 }
@@ -251,6 +250,7 @@ small,
 
 .section {
   padding: 56px 0;
+  background: var(--bg);
 }
 
 .section h2 {
@@ -281,6 +281,7 @@ small,
 .conclusion-card,
 .cv-block-section {
   background: var(--card);
+  color: var(--ink);
   border: 1px solid var(--line);
   border-radius: 14px;
   padding: 28px;
@@ -321,12 +322,13 @@ h4 {
   padding: 3px 12px;
   border-radius: 99px;
   color: var(--acc);
-  background: color-mix(in srgb, var(--acc) 12%, transparent);
+  background: color-mix(in srgb, var(--acc) 14%, transparent);
 }
 
 .status {
   color: var(--soft);
   background: var(--bg);
+  border: 1px solid var(--line);
 }
 
 .hub-grid {
@@ -361,9 +363,11 @@ h4 {
   margin: auto;
   border: 1px solid var(--line);
   border-radius: 8px;
+  background: #ffffff;
 }
 
 .site-footer {
+  background: var(--card);
   border-top: 1px solid var(--line);
   padding: 28px 0;
   margin-top: 24px;
@@ -386,6 +390,7 @@ article[id],
   object-fit: contain;
   border-radius: 10px;
   background: var(--bg);
+  border: 1px solid var(--line);
 }
 
 .shot figcaption {
@@ -428,10 +433,16 @@ article[id],
 }
 
 .calc {
+  background: var(--bg);
+  color: var(--ink);
   border: 1px solid var(--acc);
   border-radius: 10px;
   padding: 12px 18px;
   margin: 22px 0;
+}
+
+.calc svg {
+  color: var(--ink);
 }
 
 /* En-tête Portfolio S1 — style électronique */
@@ -440,6 +451,7 @@ article[id],
   overflow: hidden;
   isolation: isolate;
   padding: 36px 0 64px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 12%, var(--bg)), var(--bg) 70%);
 }
 
 #accueil::before {
@@ -449,7 +461,7 @@ article[id],
   z-index: -1;
   background-image: radial-gradient(var(--acc) 1.5px, transparent 2px);
   background-size: 28px 28px;
-  opacity: 0.18;
+  opacity: 0.2;
 }
 
 #accueil .eyebrow {
@@ -470,7 +482,6 @@ article[id],
   box-shadow: 12px 12px 0 -2px color-mix(in srgb, var(--acc) 35%, transparent);
 }
 
-/* Une zone = un écran (sur grand écran uniquement pour ne pas gêner la lecture des cartes longues) */
 @media (min-width: 1000px) {
   html.plein-ecran {
     scroll-snap-type: y proximity;
