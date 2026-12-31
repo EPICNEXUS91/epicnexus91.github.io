@@ -109,3 +109,7 @@ html.plein-ecran{scroll-snap-type:y proximity;scroll-padding-top:var(--hh,69px)}
 .pwm{z-index:-1;bottom:10px}
 #accueil .hero-photo{width:min(300px,24vw,38vh);height:min(300px,24vw,38vh)}
 #accueil .hero-logo{width:min(300px,24vw,38vh)!important}
+
+.two-col{display:grid;gap:24px}
+.section-header{margin-bottom:18px}
+.section-lead{max-width:68ch}
