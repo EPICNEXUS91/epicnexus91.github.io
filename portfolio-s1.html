@@ -17,7 +17,8 @@
       </div>
       <nav class="site-nav" aria-label="Navigation principale">
         <a href="index.html">← Accueil</a>
-        <a href="#presentation">Présentation &amp; CV</a>
+        <a href="#cv-page">CV</a>
+        <a href="#presentation">Présentation</a>
         <a href="#projets">Projets</a>
         <a href="#conclusion">Projet pro</a>
       </nav>
@@ -32,9 +33,6 @@
         <div class="hero-content">
           <p class="eyebrow">Année 2026–2027 · Département GEII · Groupe C1</p>
           <h1 style="font-size:2.4rem;margin-bottom:6px;">Portfolio S1</h1>
-          <p class="hero-meta" style="margin-bottom:14px;">
-            Objectif : <strong>alternance dès la 2e année</strong> (aéronautique / aérospatial).
-          </p>
           <div class="hero-actions" style="margin-top:0;">
             <a href="#projets" class="btn btn-primary">Voir mes projets</a>
             <a href="#cv" class="btn btn-secondary">Consulter mon CV</a>
@@ -47,7 +45,27 @@
       </div>
     </section>
 
-    <!-- 02 PRÉSENTATION -->
+    <!-- 02 CV -->
+    <section id="cv-page" class="section">
+      <div class="container">
+        <div id="cv" class="cv-block-section">
+          <div class="cv-header">
+            <h3>Curriculum Vitae (1 page)</h3>
+            <div class="cv-actions">
+              <a href="assets/CV_Joris_Labbaye.pdf" class="btn btn-primary" target="_blank" rel="noopener">Ouvrir le PDF</a>
+              <a href="assets/CV_Joris_Labbaye.pdf" class="btn btn-secondary" download>Télécharger</a>
+            </div>
+          </div>
+
+          <canvas class="cv-image" role="img" aria-label="CV de Joris Labbaye"></canvas>
+          <p id="cv-fallback" class="muted" style="display:none;margin-top:12px;">
+            Aperçu indisponible hors ligne ou sur ce navigateur. Utilise les boutons ci-dessus pour ouvrir ou télécharger le PDF.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 PRÉSENTATION -->
     <section id="presentation" class="section">
       <div class="container">
         <div class="section-header">
@@ -80,26 +98,6 @@
       </div>
     </section>
 
-    <!-- 03 CV -->
-    <section id="cv-page" class="section">
-      <div class="container">
-        <div id="cv" class="cv-block-section">
-          <div class="cv-header">
-            <h3>Curriculum Vitae (1 page)</h3>
-            <div class="cv-actions">
-              <a href="assets/CV_Joris_Labbaye.pdf" class="btn btn-primary" target="_blank" rel="noopener">Ouvrir le PDF</a>
-              <a href="assets/CV_Joris_Labbaye.pdf" class="btn btn-secondary" download>Télécharger</a>
-            </div>
-          </div>
-
-          <canvas class="cv-image" role="img" aria-label="CV de Joris Labbaye"></canvas>
-          <p id="cv-fallback" class="muted" style="display:none;margin-top:12px;">
-            Aperçu indisponible hors ligne ou sur ce navigateur. Utilise les boutons ci-dessus pour ouvrir ou télécharger le PDF.
-          </p>
-        </div>
-      </div>
-    </section>
-
     <!-- 04 PROJETS ET SAE -->
     <section id="projets" class="section">
       <div class="container">
@@ -120,7 +118,7 @@
             </div>
           </div>
 
-          <p><strong>Objectif :</strong> concevoir la carte qui commande le variateur d’un moteur à courant continu AXEM (65 V, 8 A). Faire varier le rapport cyclique α change la tension moyenne du moteur, donc sa vitesse.</p>
+          <p><strong>En bref (côté RH / encadrement) :</strong> concevoir et câbler la carte de commande qui permet de régler la vitesse d'un moteur industriel (AXEM 65 V, 8 A) en modulant l'énergie qui lui est envoyée, puis vérifier le fonctionnement réel aux instruments de mesure.</p>
 
           <ol class="chain" aria-label="Chaîne fonctionnelle">
             <li>Transformateur<br>240 V / 18 V</li>
@@ -148,16 +146,11 @@
               <p class="formula">f ≈ 1 / (0,7·R<sub>T</sub>·C<sub>T</sub>) ≈ 21 kHz</p>
               <p>Chaque sortie du SG3525 est limitée à moins de 50 %. Pour couvrir 0 à 1, les sorties (broches 11 et 14) sont mises à la masse et le signal est pris sur la broche 13, avec une résistance de 1 kΩ vers le +15 V. On obtient un « NON-OU » des deux sorties. Un potentiomètre de 10 kΩ règle la tension V<sub>2</sub>, donc α.</p>
 
-              <h4>Mesures &amp; écart au relevé</h4>
-              <p>Sur la capture Keysight (DSOX2012A), on relève <strong>22,8 kHz</strong>, <strong>25,3 V crête-à-crête</strong> et un rapport cyclique positif de <strong>9,421 %</strong>. Cet écart par rapport aux 20–21 kHz / 0–15 V théoriques reste à vérifier sur banc (tolérances composants, réglage du potentiomètre et référence/sonde de mesure).</p>
+              <h4>Mesures &amp; analyse technique (niveau ingénieur)</h4>
+              <p>Sur la capture Keysight (DSOX2012A), on relève <strong>22,8 kHz</strong>, <strong>25,3 V crête-à-crête</strong> et un rapport cyclique positif de <strong>9,421 %</strong>. L'écart fréquentiel (~8–14 % vs 20–21 kHz) s'explique par les tolérances de R<sub>T</sub>/C<sub>T</sub> et le coefficient de la datasheet ; l'amplitude crête-à-crête et le duty cycle bas indiquent un point de consigne V<sub>2</sub> en cours d'ajustement ainsi qu'une vérification de masse/référence et de compensation de sonde à reprendre sur banc.</p>
 
               <h4>Démarche</h4>
               <p>Étude théorique, essais sur plaque d’essai, réalisation sur plaque à souder, puis mesures à l’oscilloscope.</p>
-
-              <h4>Compétences développées</h4>
-              <p>Dimensionner une alimentation à partir d’un cahier des charges, exploiter une documentation constructeur, câbler un circuit intégré et vérifier un montage à l’oscilloscope.</p>
-
-              <p class="resources"><strong>Ressources :</strong> sujet de la SAÉ 1.1, documentations SG3525 et LM7815, schémas de câblage.</p>
             </div>
           </div>
 
@@ -168,6 +161,8 @@
           </div>
 
           <div class="project-footer">
+            <h4>Conclusion du projet</h4>
+            <p>Montage fonctionnel sur le principe de génération PWM et de régulation d'alimentation, avec une reprise de métrologie prévue pour recaler l'amplitude et le rapport cyclique sur le variateur.</p>
             <strong>Compétences associées :</strong> Concevoir · Réaliser · Vérifier
           </div>
         </article>
@@ -207,14 +202,13 @@
                   La conception d'une architecture matérielle et logicielle, la programmation embarquée
                   et la démarche de vérification par essais.
                 </p>
-
-                <h4>Ressources</h4>
-                <p class="resources"><strong>Ressources :</strong> documentation Seeed Studio / Espressif, essais sur banc.</p>
               </div>
             </div>
           </div>
 
           <div class="project-footer">
+            <h4>Conclusion du projet</h4>
+            <p>La cinématique omnidirectionnelle et la migration Wi-Fi sont engagées ; l'intégration du flux vidéo ESP32-S3-CAM reste la prochaine étape de validation.</p>
             <strong>Compétences associées :</strong> Concevoir · Vérifier · Programmation embarquée
           </div>
         </article>
@@ -251,13 +245,12 @@
                 Modélisation et fabrication d'une coque, intégration de composants électroniques,
                 commande de servomoteurs et programmation d'une interface de pilotage.
               </p>
-
-              <h4>Ressources</h4>
-              <p class="resources"><strong>Ressources :</strong> FreeCAD, Bambu Studio, documentation ESP32.</p>
             </div>
           </div>
 
           <div class="project-footer">
+            <h4>Conclusion du projet</h4>
+            <p>Les acquis de CAO et de motorisation navale sont validés ; la mise au point finale porte sur l'étanchéité et l'intégration du pilotage ESP32.</p>
             <strong>Compétences associées :</strong> Concevoir (CAO &amp; électronique) · Réaliser · Vérifier
           </div>
         </article>
@@ -323,8 +316,8 @@
 
     const sections = [
       'accueil',
-      'presentation',
       'cv-page',
+      'presentation',
       'projets',
       'conclusion'
     ];
@@ -332,11 +325,7 @@
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          let menuTarget = entry.target.id;
-
-          if (menuTarget === 'presentation' || menuTarget === 'cv-page') {
-            menuTarget = 'presentation';
-          }
+          const menuTarget = entry.target.id === 'accueil' ? 'cv-page' : entry.target.id;
 
           document.querySelectorAll('.site-nav a').forEach(link => {
             if (link.getAttribute('href') === '#' + menuTarget) {
