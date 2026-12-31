@@ -6,8 +6,31 @@
   <title>Portfolio S1 — Joris Labbaye | BUT GEII</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700&family=IBM+Plex+Sans:wght@400;600&display=swap">
   <link rel="stylesheet" href="style.css">
+<script>try{if(sessionStorage.getItem('s1ok'))document.documentElement.classList.add('ouvert')}catch(e){}</script>
+<style>#verrou{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:#10131a;color:#eee;text-align:center}#verrou input,#verrou button{font:inherit;padding:12px 16px;border-radius:8px;border:1px solid #567;margin:6px}#verrou a{color:#74c8a4}html.ouvert #verrou{display:none}html:not(.ouvert) body>:not(#verrou){visibility:hidden}</style>
 </head>
 <body>
+<div id="verrou">
+  <form id="verrou-form">
+    <h2>Portfolio S1</h2>
+    <p>Entre le mot de passe pour continuer.</p>
+    <input id="mdp" type="password" aria-label="Mot de passe" autocomplete="current-password" required autofocus>
+    <button type="submit">Entrer</button>
+    <p id="mdp-erreur" role="alert"></p>
+    <a href="index.html">← Retour à l’accueil</a>
+  </form>
+</div>
+<script>
+  document.getElementById('verrou-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const octets = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(document.getElementById('mdp').value));
+    const empreinte = [...new Uint8Array(octets)].map(o => o.toString(16).padStart(2,'0')).join('');
+    if (empreinte === '69e84c535a7db2bad63b20eb3f37ca2624df22fbde394624368ec7cbd9659e68') {
+      document.documentElement.classList.add('ouvert');
+      try { sessionStorage.setItem('s1ok','1'); } catch (err) {}
+    } else document.getElementById('mdp-erreur').textContent = 'Mot de passe incorrect.';
+  });
+</script>
 
   <header class="site-header">
     <div class="container header-inner">
