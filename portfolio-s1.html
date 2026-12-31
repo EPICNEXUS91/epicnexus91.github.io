@@ -15,9 +15,8 @@
         <span class="brand-kicker">IUT de Sénart-Fontainebleau — Lieusaint</span>
         <span class="brand-title">Joris Labbaye</span>
       </div>
-     <nav class="site-nav" aria-label="Navigation principale">
+      <nav class="site-nav" aria-label="Navigation principale">
         <a href="index.html">← Accueil</a>
-        <a href="#accueil">Accueil</a>
         <a href="#presentation">Présentation &amp; CV</a>
         <a href="#projets">Projets</a>
         <a href="#conclusion">Projet pro</a>
@@ -27,29 +26,23 @@
 
   <main>
 
-    <!-- 01 ACCUEIL -->
-    <section id="accueil" class="hero">
+    <!-- EN-TÊTE PORTFOLIO S1 -->
+    <section id="accueil" class="section" style="padding:36px 0 12px;">
       <div class="container hero-grid">
         <div class="hero-content">
-          <p class="eyebrow">Année 2026–2027 · Département GEII</p>
-          <h1>Portfolio S1</h1>
-          <p class="hero-subtitle">
-            Bachelor Universitaire de Technologie<br>
-            <strong>Génie Électrique et Informatique Industrielle</strong>
+          <p class="eyebrow">Année 2026–2027 · Département GEII · Groupe C1</p>
+          <h1 style="font-size:2.4rem;margin-bottom:6px;">Portfolio S1</h1>
+          <p class="hero-meta" style="margin-bottom:14px;">
+            Objectif : <strong>alternance dès la 2e année</strong> (aéronautique / aérospatial).
           </p>
-          <p class="hero-meta">
-            Réalisé par <strong>Joris Labbaye</strong> — Groupe C1<br>
-            IUT de Sénart-Fontainebleau (Campus de Lieusaint)
-          </p>
-                      <p>Objectif : une <strong>alternance dès la 2e année</strong>, idéalement dans l’aéronautique et l’aérospatial.</p>
-<div class="hero-actions">
+          <div class="hero-actions" style="margin-top:0;">
             <a href="#projets" class="btn btn-primary">Voir mes projets</a>
             <a href="#cv" class="btn btn-secondary">Consulter mon CV</a>
           </div>
         </div>
 
         <div class="hero-badge">
-          <img src="assets/logo-iut.png" alt="Logo IUT de Sénart-Fontainebleau" class="hero-logo">
+          <img src="assets/logo-iut.png" alt="Logo IUT de Sénart-Fontainebleau" class="hero-logo" style="width:110px;">
         </div>
       </div>
     </section>
@@ -100,10 +93,12 @@
           </div>
 
           <canvas class="cv-image" role="img" aria-label="CV de Joris Labbaye"></canvas>
+          <p id="cv-fallback" class="muted" style="display:none;margin-top:12px;">
+            Aperçu indisponible hors ligne ou sur ce navigateur. Utilise les boutons ci-dessus pour ouvrir ou télécharger le PDF.
+          </p>
         </div>
       </div>
     </section>
-
 
     <!-- 04 PROJETS ET SAE -->
     <section id="projets" class="section">
@@ -135,9 +130,6 @@
             <li>Variateur<br>et moteur</li>
           </ol>
 
-          <div class="project-side">
-          <figure class="shot"><img src="assets/sae11-carte.jpg" alt="Carte électronique de la SAÉ 1.1 soudée sur plaque à trous" loading="lazy"><figcaption>La carte sur plaque à souder : alimentation 15 V et générateur PWM.</figcaption></figure>
-
           <div class="project-grid">
             <div>
               <h4>Cahier des charges</h4>
@@ -156,6 +148,9 @@
               <p class="formula">f ≈ 1 / (0,7·R<sub>T</sub>·C<sub>T</sub>) ≈ 21 kHz</p>
               <p>Chaque sortie du SG3525 est limitée à moins de 50 %. Pour couvrir 0 à 1, les sorties (broches 11 et 14) sont mises à la masse et le signal est pris sur la broche 13, avec une résistance de 1 kΩ vers le +15 V. On obtient un « NON-OU » des deux sorties. Un potentiomètre de 10 kΩ règle la tension V<sub>2</sub>, donc α.</p>
 
+              <h4>Mesures &amp; écart au relevé</h4>
+              <p>Sur la capture Keysight (DSOX2012A), on relève <strong>22,8 kHz</strong>, <strong>25,3 V crête-à-crête</strong> et un rapport cyclique positif de <strong>9,421 %</strong>. Cet écart par rapport aux 20–21 kHz / 0–15 V théoriques reste à vérifier sur banc (tolérances composants, réglage du potentiomètre et référence/sonde de mesure).</p>
+
               <h4>Démarche</h4>
               <p>Étude théorique, essais sur plaque d’essai, réalisation sur plaque à souder, puis mesures à l’oscilloscope.</p>
 
@@ -165,6 +160,11 @@
               <p class="resources"><strong>Ressources :</strong> sujet de la SAÉ 1.1, documentations SG3525 et LM7815, schémas de câblage.</p>
             </div>
           </div>
+
+          <div class="gallery">
+            <figure class="shot"><img src="assets/sae11-carte.jpg" alt="Carte électronique de la SAÉ 1.1 soudée sur plaque à trous" loading="lazy"><figcaption>La carte sur plaque à souder : alimentation 15 V et générateur PWM.</figcaption></figure>
+            <figure class="shot"><img src="assets/sae11-banc.jpg" alt="Banc de test avec le moteur et l’oscilloscope" loading="lazy"><figcaption>Le banc de test : moteur et oscilloscope.</figcaption></figure>
+            <figure class="shot"><img src="assets/sae11-pwm.jpg" alt="Signal PWM affiché à l’oscilloscope" loading="lazy"><figcaption>Le signal PWM relevé à l’oscilloscope (22,8 kHz, 25,3 Vcc, 9,421 %).</figcaption></figure>
           </div>
 
           <div class="project-footer">
@@ -179,40 +179,39 @@
               <span class="tag">Projet personnel · Robotique</span>
               <h3>Robot omnidirectionnel à roues Mecanum</h3>
             </div>
-            <span class="status status-wip">Évolution en cours</span>
+            <span class="status">Évolution en cours</span>
           </div>
 
           <div class="project-side">
-          <figure class="shot"><img src="assets/robot-mecanum.jpg" alt="Robot à roues Mecanum et tablette affichant son interface de pilotage" loading="lazy"><figcaption>Le robot et son interface web de pilotage (translation et rotation).</figcaption></figure>
+            <figure class="shot"><img src="assets/robot-mecanum.jpg" alt="Robot à roues Mecanum et tablette affichant son interface de pilotage" loading="lazy"><figcaption>Le robot et son interface web de pilotage (translation et rotation).</figcaption></figure>
 
-          <div class="project-grid">
-            <div>
-              <h4>Cahier des charges &amp; contraintes</h4>
-              <ul>
-                <li>Faire évoluer une base roulante Arduino Uno R3 / L293D vers un pilotage Wi-Fi autour d'un <strong>Seeed Studio XIAO ESP32-C6</strong>.</li>
-                <li>Prévoir l'ajout ultérieur d'un retour vidéo avec un module <strong>ESP32-S3-CAM</strong>.</li>
-                <li><strong>Contraintes :</strong> compacité, alimentation embarquée, temps disponible entre les cours.</li>
-              </ul>
+            <div class="project-grid">
+              <div>
+                <h4>Cahier des charges &amp; contraintes</h4>
+                <ul>
+                  <li>Faire évoluer une base roulante Arduino Uno R3 / L293D vers un pilotage Wi-Fi autour d'un <strong>Seeed Studio XIAO ESP32-C6</strong>.</li>
+                  <li>Prévoir l'ajout ultérieur d'un retour vidéo avec un module <strong>ESP32-S3-CAM</strong>.</li>
+                  <li><strong>Contraintes :</strong> compacité, alimentation embarquée, temps disponible entre les cours.</li>
+                </ul>
 
-              <h4>État d'avancement &amp; résultats</h4>
-              <ul>
-                <li><strong>Matériel &amp; pilotage :</strong> base à roues Mecanum existante et transition vers le XIAO ESP32-C6.</li>
-                <li><strong>Retour vidéo (ESP32-S3-CAM) :</strong> module non encore intégré à ce stade ; prévu dans la prochaine étape.</li>
-              </ul>
+                <h4>État d'avancement &amp; résultats</h4>
+                <ul>
+                  <li><strong>Matériel &amp; pilotage :</strong> base à roues Mecanum existante et transition vers le XIAO ESP32-C6.</li>
+                  <li><strong>Retour vidéo (ESP32-S3-CAM) :</strong> module non encore intégré à ce stade ; prévu dans la prochaine étape.</li>
+                </ul>
+              </div>
+
+              <div>
+                <h4>Compétences développées</h4>
+                <p>
+                  La conception d'une architecture matérielle et logicielle, la programmation embarquée
+                  et la démarche de vérification par essais.
+                </p>
+
+                <h4>Ressources</h4>
+                <p class="resources"><strong>Ressources :</strong> documentation Seeed Studio / Espressif, essais sur banc.</p>
+              </div>
             </div>
-
-            <div>
-              <h4>Compétences développées</h4>
-              <p>
-                La conception d'une architecture matérielle et logicielle, la programmation embarquée
-                et la démarche de vérification par essais.
-              </p>
-
-              <h4>Ressources</h4>
-              <p class="resources"><strong>Ressources :</strong> documentation Seeed Studio / Espressif, essais sur banc.</p>
-            </div>
-          </div>
-
           </div>
 
           <div class="project-footer">
@@ -227,7 +226,7 @@
               <span class="tag">Projet personnel · Modélisme &amp; ESP32</span>
               <h3>Bateau RC à propulsion jet d'eau</h3>
             </div>
-            <span class="status status-wip">En cours de mise au point</span>
+            <span class="status">En cours de mise au point</span>
           </div>
 
           <div class="project-grid">
@@ -262,16 +261,11 @@
             <strong>Compétences associées :</strong> Concevoir (CAO &amp; électronique) · Réaliser · Vérifier
           </div>
         </article>
-
-        
-
-
-
       </div>
     </section>
 
     <!-- 05 CONCLUSION ET PROJET PROFESSIONNEL -->
-    <section id="conclusion" class="section section-alt">
+    <section id="conclusion" class="section">
       <div class="container">
         <div class="section-header">
           <p class="section-index">04</p>
@@ -312,13 +306,13 @@
   <script>
     document.querySelectorAll('.site-nav a, .hero-actions a').forEach(link => {
       link.addEventListener('click', function(event) {
-        const target = document.querySelector(this.getAttribute('href'));
+        const href = this.getAttribute('href');
+        if (!href || !href.startsWith('#')) return;
+        const target = document.querySelector(href);
 
         if (target) {
           event.preventDefault();
-
-          history.pushState(null, '', this.getAttribute('href'));
-
+          history.pushState(null, '', href);
           target.scrollIntoView({
             behavior: 'smooth',
             block: 'start'
@@ -347,7 +341,7 @@
           document.querySelectorAll('.site-nav a').forEach(link => {
             if (link.getAttribute('href') === '#' + menuTarget) {
               link.setAttribute('aria-current', 'page');
-            } else {
+            } else if (!link.getAttribute('href').endsWith('.html')) {
               link.removeAttribute('aria-current');
             }
           });
@@ -398,7 +392,11 @@
           viewport: v
         });
       })
-      .catch(error => console.error('Erreur de chargement du CV :', error));
+      .catch(error => {
+        console.error('Erreur de chargement du CV :', error);
+        const fallback = document.getElementById('cv-fallback');
+        if (fallback) fallback.style.display = 'block';
+      });
   </script>
 
 </body>
