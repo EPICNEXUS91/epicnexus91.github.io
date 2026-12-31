@@ -79,5 +79,5 @@ html.plein-ecran{scroll-snap-type:y proximity;scroll-padding-top:var(--hh,69px)}
 .plein-ecran .section>.container{width:100%}
 .plein-ecran .project-card{margin-top:40px}
 .hero-badge{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px}
-.hero-photo{width:160px;height:160px;object-fit:cover;border-radius:16px}
+.hero-photo{width:240px;height:240px;object-fit:cover;border-radius:16px}
 @media (max-width:760px){.hero-photo{width:120px;height:120px}.hero-badge{justify-content:flex-start}.hero-badge .hero-logo{width:130px!important}}
