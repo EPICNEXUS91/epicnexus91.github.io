@@ -7,9 +7,9 @@
   <script>
     (() => {
       const saved = localStorage.getItem('theme-preference');
-      if (saved === 'light' || saved === 'dark') {
-        document.documentElement.dataset.theme = saved;
-      }
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme =
+        saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
     })();
   </script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700&family=IBM+Plex+Sans:wght@400;600&display=swap">
@@ -300,32 +300,23 @@
       const key = 'theme-preference';
       const root = document.documentElement;
       const btn = document.getElementById('theme-toggle');
-      const media = window.matchMedia('(prefers-color-scheme: dark)');
 
-      const getEffectiveTheme = () => {
-        const saved = localStorage.getItem(key);
-        if (saved === 'light' || saved === 'dark') return saved;
-        return media.matches ? 'dark' : 'light';
+      const applyTheme = (theme) => {
+        root.dataset.theme = theme;
+        if (btn) {
+          const isDark = theme === 'dark';
+          btn.setAttribute('aria-pressed', String(isDark));
+          btn.textContent = isDark ? 'Mode clair' : 'Mode sombre';
+        }
       };
 
-      const syncButton = () => {
-        if (!btn) return;
-        const isDark = getEffectiveTheme() === 'dark';
-        btn.setAttribute('aria-pressed', String(isDark));
-        btn.textContent = isDark ? 'Mode clair' : 'Mode sombre';
-      };
-
-      syncButton();
+      const current = root.dataset.theme === 'dark' ? 'dark' : 'light';
+      applyTheme(current);
 
       btn?.addEventListener('click', () => {
-        const next = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
-        root.dataset.theme = next;
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
         localStorage.setItem(key, next);
-        syncButton();
-      });
-
-      media.addEventListener?.('change', () => {
-        if (!localStorage.getItem(key)) syncButton();
+        applyTheme(next);
       });
     })();
   </script>
